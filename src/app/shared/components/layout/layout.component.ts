@@ -1,14 +1,16 @@
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { TooltipModule } from 'primeng/tooltip';
 import { SidebarComponent } from '../sidebar/sidebar.component';
 import { AuthService } from '@core/services/auth.service';
+import { PLATFORM_NAV_ITEMS } from '@core/services/workspace.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
 
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, SidebarComponent, TranslatePipe],
+  imports: [CommonModule, RouterOutlet, RouterLink, RouterLinkActive, TooltipModule, SidebarComponent, TranslatePipe],
   template: `
     <div class="layout" [class.sidebar-collapsed]="isSidebarCollapsed()">
       <app-sidebar
@@ -28,15 +30,54 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
           </button>
 
           <div class="header-right">
+            <!-- Platform pages (shared by every workspace) -->
+            @for (item of platformItems; track item.route) {
+              <a
+                class="icon-btn"
+                [routerLink]="item.route"
+                routerLinkActive="active"
+                [pTooltip]="item.labelKey | translate"
+                tooltipPosition="bottom"
+                [attr.aria-label]="item.labelKey | translate"
+              >
+                <i class="pi" [ngClass]="item.icon"></i>
+              </a>
+            }
+
             <div class="header-sep"></div>
-            <div class="user-chip">
-              <div class="user-avatar">
-                {{ getInitials() }}
-              </div>
-              <div class="user-info">
-                <span class="user-name">{{ currentUser()?.name }}</span>
-                <span class="user-role">{{ 'common.personal' | translate }}</span>
-              </div>
+
+            <!-- User menu -->
+            <div class="user-menu" (focusout)="onMenuFocusOut($event)">
+              <button
+                type="button"
+                class="user-chip"
+                [class.open]="menuOpen()"
+                aria-haspopup="menu"
+                [attr.aria-expanded]="menuOpen()"
+                (click)="menuOpen.set(!menuOpen())"
+              >
+                <span class="user-avatar">{{ getInitials() }}</span>
+                <span class="user-info">
+                  <span class="user-name">{{ currentUser()?.name }}</span>
+                  <span class="user-role">{{ currentUser()?.email }}</span>
+                </span>
+                <i class="pi pi-chevron-down chevron"></i>
+              </button>
+
+              @if (menuOpen()) {
+                <div class="dropdown" role="menu" (keydown.escape)="menuOpen.set(false)">
+                  @for (item of platformItems; track item.route) {
+                    <a role="menuitem" class="dropdown-item" [routerLink]="item.route" routerLinkActive="active"
+                       (click)="menuOpen.set(false)">
+                      <i class="pi" [ngClass]="item.icon"></i>{{ item.labelKey | translate }}
+                    </a>
+                  }
+                  <div class="dropdown-sep"></div>
+                  <button type="button" role="menuitem" class="dropdown-item danger" (click)="logout()">
+                    <i class="pi pi-sign-out"></i>{{ 'nav.logout' | translate }}
+                  </button>
+                </div>
+              }
             </div>
           </div>
         </header>
@@ -117,7 +158,97 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
       background: var(--border-color);
     }
 
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: all 200ms ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-color);
+      color: var(--text-color);
+    }
+
+    .icon-btn.active {
+      background: rgba(99, 102, 241, 0.12);
+      color: var(--primary-light);
+    }
+
+    .icon-btn:focus-visible,
+    .user-chip:focus-visible,
+    .dropdown-item:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+
+    .user-menu {
+      position: relative;
+    }
+
+    .chevron {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      transition: transform 200ms ease;
+    }
+
+    .user-chip.open .chevron { transform: rotate(180deg); }
+
+    .dropdown {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      min-width: 210px;
+      padding: 0.375rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 200;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-color);
+      font: inherit;
+      font-size: 0.85rem;
+      text-decoration: none;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .dropdown-item i { font-size: 0.85rem; color: var(--text-secondary); width: 1rem; }
+    .dropdown-item:hover { background: var(--bg-hover); }
+    .dropdown-item.active { color: var(--primary-light); }
+    .dropdown-item.active i { color: var(--primary-light); }
+    .dropdown-item.danger,
+    .dropdown-item.danger i { color: var(--danger-color, #f43f5e); }
+
+    .dropdown-sep {
+      height: 1px;
+      margin: 0.25rem 0.25rem;
+      background: var(--border-color);
+    }
+
     .user-chip {
+      font: inherit;
+      color: inherit;
       display: flex;
       align-items: center;
       gap: 0.625rem;
@@ -168,6 +299,13 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
       line-height: 1;
     }
 
+    .user-info { text-align: left; }
+
+    @media (max-width: 640px) {
+      .user-info, .chevron { display: none; }
+      .user-chip { padding: 0.25rem; }
+    }
+
     /* Page content */
     .page-content {
       flex: 1;
@@ -200,10 +338,23 @@ export class LayoutComponent {
   private authService = inject(AuthService);
 
   isSidebarCollapsed = signal(false);
+  menuOpen = signal(false);
   currentUser = this.authService.currentUser;
+  readonly platformItems = PLATFORM_NAV_ITEMS;
 
   toggleSidebar(): void {
     this.isSidebarCollapsed.update((v) => !v);
+  }
+
+  /** Close the user menu when focus leaves it (click outside, Tab away). */
+  onMenuFocusOut(event: FocusEvent): void {
+    const next = event.relatedTarget as Node | null;
+    if (!next || !(event.currentTarget as HTMLElement).contains(next)) this.menuOpen.set(false);
+  }
+
+  logout(): void {
+    this.menuOpen.set(false);
+    this.authService.logout();
   }
 
   getInitials(): string {

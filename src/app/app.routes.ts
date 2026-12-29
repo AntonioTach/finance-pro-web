@@ -6,7 +6,7 @@ import { WorkspaceService } from '@core/services/workspace.service';
 import { LayoutComponent } from '@shared/components/layout/layout.component';
 import { FINANCE_ROUTES } from '@finance/finance.routes';
 
-/** Home of the last used workspace (Finanzas or Tach's Life). */
+/** Home of the last used workspace (Finanzas or Vida). */
 const workspaceHome = () => inject(WorkspaceService).homeRoute();
 
 export const routes: Routes = [
@@ -22,7 +22,7 @@ export const routes: Routes = [
     children: [
       // Finanzas — top-level paths (/dashboard, /transactions…)
       ...FINANCE_ROUTES,
-      // Tach's Life — everything under /life
+      // Vida — everything under /life
       {
         path: 'life',
         loadChildren: () => import('@life/life.routes').then((m) => m.LIFE_ROUTES),

@@ -1,4 +1,4 @@
-// Tach's Life translations (habits).
+// Vida translations (habits).
 // Merged with the other domains in `app.i18n.ts`.
 
 import { Dictionary } from '@core/i18n/i18n.types';

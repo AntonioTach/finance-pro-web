@@ -352,7 +352,7 @@ export const FINANCE_I18N: Dictionary = {
 
     // ── Budget info panel ────────────────────────────────────
     'budgets.info.title':       'What is a budget?',
-    'budgets.info.subtitle':    'A spending limit per category and period. FinancePro tracks it automatically from your transactions.',
+    'budgets.info.subtitle':    'A spending limit per category and period. Nexo tracks it automatically from your transactions.',
     'budgets.info.dismiss':     'Dismiss',
     'budgets.info.feature1':    'By category',
     'budgets.info.feature2':    'Smart alerts',
@@ -360,7 +360,7 @@ export const FINANCE_I18N: Dictionary = {
     'budgets.info.feature4':    'Period history',
     'budgets.info.how.title':   'How it works',
     'budgets.info.how.step1':   'Choose a category (e.g. Food) and set a monthly limit.',
-    'budgets.info.how.step2':   'FinancePro adds up your transactions automatically.',
+    'budgets.info.how.step2':   'Nexo adds up your transactions automatically.',
     'budgets.info.how.step3':   'You receive an alert when you reach the configured threshold (e.g. 80%).',
     'budgets.info.how.step4':   'At period end, review your history and adjust the limit if needed.',
 
@@ -721,7 +721,7 @@ export const FINANCE_I18N: Dictionary = {
 
     // ── Panel informativo de presupuestos ────────────────────
     'budgets.info.title':       '¿Qué es un presupuesto?',
-    'budgets.info.subtitle':    'Un límite de gasto por categoría y periodo. FinancePro lo rastrea automáticamente desde tus transacciones.',
+    'budgets.info.subtitle':    'Un límite de gasto por categoría y periodo. Nexo lo rastrea automáticamente desde tus transacciones.',
     'budgets.info.dismiss':     'Entendido',
     'budgets.info.feature1':    'Por categoría',
     'budgets.info.feature2':    'Alertas inteligentes',
@@ -729,7 +729,7 @@ export const FINANCE_I18N: Dictionary = {
     'budgets.info.feature4':    'Historial de periodos',
     'budgets.info.how.title':   'Cómo funciona',
     'budgets.info.how.step1':   'Elige una categoría (ej. Comida) y establece un límite mensual.',
-    'budgets.info.how.step2':   'FinancePro suma tus transacciones de esa categoría automáticamente.',
+    'budgets.info.how.step2':   'Nexo suma tus transacciones de esa categoría automáticamente.',
     'budgets.info.how.step3':   'Recibes una alerta al alcanzar el umbral configurado (ej. 80%).',
     'budgets.info.how.step4':   'Al cierre del periodo, revisa tu historial y ajusta el límite si hace falta.',
 

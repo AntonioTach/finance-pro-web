@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-/** Tach's Life routes, mounted under /life. */
+/** Vida routes, mounted under /life. */
 export const LIFE_ROUTES: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'habits' },
   {

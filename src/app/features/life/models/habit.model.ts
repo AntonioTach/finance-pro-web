@@ -1,4 +1,4 @@
-/** Tach's Life habits — mirrors the API (`finance-pro-api/src/habits`). Dates are LOCAL `YYYY-MM-DD`. */
+/** Vida habits — mirrors the API (`finance-pro-api/src/life/habits`). Dates are LOCAL `YYYY-MM-DD`. */
 
 export type HabitComplexity = 'simple' | 'moderate' | 'complex';
 export type HabitCategory = 'lectura' | 'ejercicio' | 'mindfulness' | 'trabajo' | 'salud' | 'otro';

@@ -7,7 +7,7 @@ export const PLATFORM_I18N: Dictionary = {
   en: {
     // ── Workspaces ──────────────────────────────────────────
     'workspace.finance': 'Finance',
-    'workspace.life':    "Tach's Life",
+    'workspace.life':    'Life',
     'workspace.switch':  'Switch workspace',
 
     'nav.profile':       'Profile',
@@ -64,20 +64,17 @@ export const PLATFORM_I18N: Dictionary = {
     'auth.register.error':              'Registration failed. Please try again.',
 
     // ── Auth — Brand panel ───────────────────────────────────
-    'auth.brand.login.tagline':         'Your money,',
-    'auth.brand.login.taglineAccent':   'under control',
-    'auth.brand.login.description':     'Manage income, expenses, budgets and more from one elegant place.',
-    'auth.brand.login.f1':              'Transaction tracking',
-    'auth.brand.login.f2':              'Smart budgets',
-    'auth.brand.login.f3':              'Advanced visual reports',
-    'auth.brand.login.f4':              'Cards and subscriptions',
-    'auth.brand.register.tagline':      'Start today,',
-    'auth.brand.register.taglineAccent':'for free',
-    'auth.brand.register.description':  'Create your account and take full control of your personal finances in minutes.',
-    'auth.brand.register.f1':           '100% secure and private',
-    'auth.brand.register.f2':           'Setup in 2 minutes',
-    'auth.brand.register.f3':           'Reports from day one',
-    'auth.brand.register.f4':           'Preset categories included',
+    'auth.brand.login.tagline':         'Everything that\'s yours,',
+    'auth.brand.login.taglineAccent':   'connected.',
+    'auth.brand.login.description':     'Your money, your habits and whatever comes next — one place, one login. Pick a space and keep going.',
+    'auth.brand.register.tagline':      'One account,',
+    'auth.brand.register.taglineAccent':'every space.',
+    'auth.brand.register.description':  'Create your account once and use every Nexo space: Finance, Life and the ones on the way.',
+    'auth.brand.eyebrow': 'Nexo · your personal platform',
+    'auth.brand.soon': 'Coming soon',
+    'auth.spacesNote': 'One account opens every space: Finance and Life.',
+    'auth.showPassword': 'Show password',
+    'auth.hidePassword': 'Hide password',
 
     // ── Profile ──────────────────────────────────────────────
     'profile.title':           'Profile',
@@ -99,7 +96,7 @@ export const PLATFORM_I18N: Dictionary = {
 
     // ── Settings ─────────────────────────────────────────────
     'settings.title':                  'Settings',
-    'settings.subtitle':               'Customize the appearance of FinancePro',
+    'settings.subtitle':               'Customize the appearance of Nexo',
     'settings.appearance':             'Interface Theme',
     'settings.appearance.description': 'Choose the visual theme that best fits your style. Changes are applied instantly.',
     'settings.themes.count':           'themes available',
@@ -107,7 +104,7 @@ export const PLATFORM_I18N: Dictionary = {
     'settings.language':               'Language',
     'settings.language.description':   'Choose your preferred interface language. Changes apply instantly.',
     'settings.language.applied':       'Language changed',
-    'settings.about':                  'About FinancePro',
+    'settings.about':                  'About Nexo',
     'settings.active':                 'Active',
     'settings.lang.es':                'Spanish',
     'settings.lang.en':                'English',
@@ -139,7 +136,7 @@ export const PLATFORM_I18N: Dictionary = {
   es: {
     // ── Espacios ────────────────────────────────────────────
     'workspace.finance': 'Finanzas',
-    'workspace.life':    "Tach's Life",
+    'workspace.life':    'Vida',
     'workspace.switch':  'Cambiar de espacio',
 
     'nav.profile':       'Perfil',
@@ -196,20 +193,17 @@ export const PLATFORM_I18N: Dictionary = {
     'auth.register.error':              'Error al registrarse. Inténtalo de nuevo.',
 
     // ── Auth — Brand panel ───────────────────────────────────
-    'auth.brand.login.tagline':         'Tu dinero,',
-    'auth.brand.login.taglineAccent':   'bajo control',
-    'auth.brand.login.description':     'Gestiona ingresos, gastos, presupuestos y más desde un solo lugar elegante.',
-    'auth.brand.login.f1':              'Seguimiento de transacciones',
-    'auth.brand.login.f2':              'Presupuestos inteligentes',
-    'auth.brand.login.f3':              'Reportes visuales avanzados',
-    'auth.brand.login.f4':              'Tarjetas y suscripciones',
-    'auth.brand.register.tagline':      'Empieza hoy,',
-    'auth.brand.register.taglineAccent':'gratis',
-    'auth.brand.register.description':  'Crea tu cuenta y toma el control absoluto de tus finanzas personales en minutos.',
-    'auth.brand.register.f1':           '100% seguro y privado',
-    'auth.brand.register.f2':           'Configuración en 2 minutos',
-    'auth.brand.register.f3':           'Reportes desde el primer día',
-    'auth.brand.register.f4':           'Categorías predefinidas incluidas',
+    'auth.brand.login.tagline':         'Todo lo tuyo,',
+    'auth.brand.login.taglineAccent':   'conectado.',
+    'auth.brand.login.description':     'Tu dinero, tus hábitos y lo que venga después: un solo lugar, un solo inicio de sesión. Elige un espacio y sigue.',
+    'auth.brand.register.tagline':      'Una cuenta,',
+    'auth.brand.register.taglineAccent':'todos tus espacios.',
+    'auth.brand.register.description':  'Crea tu cuenta una vez y usa todos los espacios de Nexo: Finanzas, Vida y los que vienen.',
+    'auth.brand.eyebrow': 'Nexo · tu plataforma personal',
+    'auth.brand.soon': 'Próximamente',
+    'auth.spacesNote': 'Una sola cuenta abre todos tus espacios: Finanzas y Vida.',
+    'auth.showPassword': 'Mostrar contraseña',
+    'auth.hidePassword': 'Ocultar contraseña',
 
     // ── Perfil ────────────────────────────────────────────────
     'profile.title':           'Perfil',
@@ -231,7 +225,7 @@ export const PLATFORM_I18N: Dictionary = {
 
     // ── Configuración ────────────────────────────────────────
     'settings.title':                  'Configuración',
-    'settings.subtitle':               'Personaliza la apariencia de FinancePro',
+    'settings.subtitle':               'Personaliza la apariencia de Nexo',
     'settings.appearance':             'Tema de la interfaz',
     'settings.appearance.description': 'Elige el tema visual que mejor se adapte a tu estilo. El cambio se aplica de forma instantánea.',
     'settings.themes.count':           'temas disponibles',
@@ -239,7 +233,7 @@ export const PLATFORM_I18N: Dictionary = {
     'settings.language':               'Idioma',
     'settings.language.description':   'Elige el idioma de la interfaz. Los cambios se aplican de inmediato.',
     'settings.language.applied':       'Idioma cambiado',
-    'settings.about':                  'Acerca de FinancePro',
+    'settings.about':                  'Acerca de Nexo',
     'settings.active':                 'Activo',
     'settings.lang.es':                'Español',
     'settings.lang.en':                'Inglés',

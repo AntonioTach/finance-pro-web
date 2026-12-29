@@ -1,45 +1,7 @@
 <div class="auth-page">
 
-  <!-- Left: Brand panel -->
-  <div class="brand-panel">
-    <div class="brand-content">
-      <div class="brand-logo">
-        <div class="brand-logo-mark">
-          <i class="pi pi-chart-line"></i>
-        </div>
-        <span class="brand-logo-text">FinancePro</span>
-      </div>
-
-      <div class="brand-headline">
-        <h2>{{ 'auth.brand.register.tagline' | translate }}<br><span class="headline-accent">{{ 'auth.brand.register.taglineAccent' | translate }}</span></h2>
-        <p>{{ 'auth.brand.register.description' | translate }}</p>
-      </div>
-
-      <ul class="brand-features">
-        <li>
-          <span class="feature-icon"><i class="pi pi-shield"></i></span>
-          <span>{{ 'auth.brand.register.f1' | translate }}</span>
-        </li>
-        <li>
-          <span class="feature-icon"><i class="pi pi-bolt"></i></span>
-          <span>{{ 'auth.brand.register.f2' | translate }}</span>
-        </li>
-        <li>
-          <span class="feature-icon"><i class="pi pi-chart-bar"></i></span>
-          <span>{{ 'auth.brand.register.f3' | translate }}</span>
-        </li>
-        <li>
-          <span class="feature-icon"><i class="pi pi-tags"></i></span>
-          <span>{{ 'auth.brand.register.f4' | translate }}</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="brand-grid"></div>
-  </div>
+  <!-- Left: Nexo constellation (one node per workspace) -->
+  <app-auth-brand mode="register" />
 
   <!-- Right: Form panel -->
   <div class="form-panel">
@@ -50,10 +12,6 @@
       </div>
 
       <div class="form-header">
-        <div class="form-logo-mobile">
-          <div class="brand-logo-mark small"><i class="pi pi-chart-line"></i></div>
-          <span>FinancePro</span>
-        </div>
         <h1>{{ 'auth.register.title' | translate }}</h1>
         <p>{{ 'auth.register.subtitle' | translate }}</p>
       </div>
@@ -73,7 +31,7 @@
             />
           </div>
           @if (registerForm.get('name')?.invalid && registerForm.get('name')?.touched) {
-            <div class="field-error">
+            <div class="field-error" role="alert">
               <i class="pi pi-exclamation-circle"></i> {{ 'auth.register.nameError' | translate }}
             </div>
           }
@@ -92,7 +50,7 @@
             />
           </div>
           @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
-            <div class="field-error">
+            <div class="field-error" role="alert">
               <i class="pi pi-exclamation-circle"></i> {{ 'auth.register.emailError' | translate }}
             </div>
           }
@@ -113,12 +71,14 @@
               type="button"
               class="input-suffix-btn"
               (click)="togglePasswordVisibility()"
+              [attr.aria-label]="(showPassword ? 'auth.hidePassword' : 'auth.showPassword') | translate"
+              [attr.aria-pressed]="showPassword"
             >
               <i class="pi" [class.pi-eye]="!showPassword" [class.pi-eye-slash]="showPassword"></i>
             </button>
           </div>
           @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
-            <div class="field-error">
+            <div class="field-error" role="alert">
               <i class="pi pi-exclamation-circle"></i> {{ 'auth.register.passwordError' | translate }}
             </div>
           }
@@ -138,7 +98,7 @@
         </div>
 
         @if (errorMessage) {
-          <div class="alert-error">
+          <div class="alert-error" role="alert">
             <i class="pi pi-shield"></i>
             <span>{{ errorMessage }}</span>
           </div>
@@ -165,6 +125,8 @@
         {{ 'auth.register.hasAccount' | translate }}
         <a routerLink="/auth/login">{{ 'auth.register.login' | translate }}</a>
       </p>
+
+      <p class="spaces-note">{{ 'auth.spacesNote' | translate }}</p>
 
     </div>
   </div>

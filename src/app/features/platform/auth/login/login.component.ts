@@ -6,11 +6,12 @@ import { AuthService } from '@core/services/auth.service';
 import { TranslationService } from '@core/services/translation.service';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import { LangSwitcherComponent } from '@shared/components/lang-switcher/lang-switcher.component';
+import { AuthBrandComponent } from '../components/auth-brand.component';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, TranslatePipe, LangSwitcherComponent],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, TranslatePipe, LangSwitcherComponent, AuthBrandComponent],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
 })

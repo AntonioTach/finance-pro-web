@@ -1,10 +1,10 @@
 import { Workspace } from '@core/services/workspace.service';
 
-/** "Tach's Life" workspace. */
+/** "Vida" workspace (habits; later projects, calendar, journal). */
 export const LIFE_WORKSPACE: Workspace = {
   id: 'life',
   labelKey: 'workspace.life',
-  brand: "Tach's Life",
+  brand: 'Nexo',
   icon: 'pi-sun',
   home: '/life/habits',
   routePrefix: '/life',

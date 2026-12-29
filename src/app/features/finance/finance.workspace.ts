@@ -6,7 +6,7 @@ import { FinancialTipComponent } from './shared/components/financial-tip/financi
 export const FINANCE_WORKSPACE: Workspace = {
   id: 'finance',
   labelKey: 'workspace.finance',
-  brand: 'FinancePro',
+  brand: 'Nexo',
   icon: 'pi-chart-line',
   home: '/dashboard',
   routePrefix: '', // owns every top-level route not claimed by another workspace

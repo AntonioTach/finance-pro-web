@@ -4,8 +4,8 @@ import { CommonModule, NgComponentOutlet } from '@angular/common';
 import { TooltipModule } from 'primeng/tooltip';
 import { AuthService } from '@core/services/auth.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
+import { NexoLogoComponent } from '../brand/nexo-logo.component';
 import {
-  COMMON_NAV_ITEMS,
   NavBadgeSource,
   NavItem,
   WorkspaceService,
@@ -14,14 +14,14 @@ import {
 @Component({
   selector: 'app-sidebar',
   standalone: true,
-  imports: [CommonModule, NgComponentOutlet, RouterLink, RouterLinkActive, TooltipModule, TranslatePipe],
+  imports: [CommonModule, NgComponentOutlet, RouterLink, RouterLinkActive, TooltipModule, TranslatePipe, NexoLogoComponent],
   template: `
     <aside class="sidebar" [class.collapsed]="isCollapsed()">
       <!-- Logo -->
       <div class="sidebar-header">
         <div class="logo" [class.logo-centered]="isCollapsed()">
           <div class="logo-mark">
-            <i class="pi" [ngClass]="workspace.current().icon"></i>
+            <app-nexo-logo [size]="22" />
           </div>
           @if (!isCollapsed()) {
             <span class="logo-text">{{ workspace.current().brand }}</span>
@@ -216,9 +216,8 @@ import {
       box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
     }
 
-    .logo-mark i {
+    .logo-mark {
       color: #fff;
-      font-size: 1rem;
     }
 
     .logo-text {
@@ -429,8 +428,8 @@ export class SidebarComponent implements OnInit {
   isCollapsed = input<boolean>(false);
   toggleCollapse = output<void>();
 
-  /** Active workspace's own items + the platform items (profile, settings). */
-  navItems = computed<NavItem[]>(() => [...this.workspace.current().navItems, ...COMMON_NAV_ITEMS]);
+  /** Only the active workspace's items; profile / settings live in the top bar. */
+  navItems = computed<NavItem[]>(() => this.workspace.current().navItems);
 
   /** Badge sources declared by any workspace, resolved once (they are root services). */
   private badges = new Map<NavItem, NavBadgeSource>(

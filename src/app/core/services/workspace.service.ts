@@ -42,10 +42,13 @@ export interface Workspace {
 
 export const WORKSPACES = new InjectionToken<Workspace[]>('WORKSPACES');
 
-/** Shown in every workspace, below its own items. */
-export const COMMON_NAV_ITEMS: NavItem[] = [
+/**
+ * Platform pages shared by every workspace. They live in the top bar (user menu),
+ * not in the sidebar, and visiting them keeps the active workspace.
+ */
+export const PLATFORM_NAV_ITEMS: NavItem[] = [
   { labelKey: 'nav.profile',  icon: 'pi-user',    route: '/profile' },
-  { labelKey: 'nav.settings', icon: 'pi-palette', route: '/settings' },
+  { labelKey: 'nav.settings', icon: 'pi-cog',     route: '/settings' },
 ];
 
 const STORAGE_KEY = 'fp_workspace';
@@ -86,7 +89,7 @@ export class WorkspaceService {
   private workspaceForUrl(url: string): WorkspaceId | null {
     const path = url.split(/[?#]/)[0] || '/';
     if (path === '/') return null;
-    if (COMMON_NAV_ITEMS.some((i) => path === i.route || path.startsWith(i.route + '/'))) return null;
+    if (PLATFORM_NAV_ITEMS.some((i) => path === i.route || path.startsWith(i.route + '/'))) return null;
     const prefixed = this.workspaces.find(
       (w) => w.routePrefix && (path === w.routePrefix || path.startsWith(w.routePrefix + '/')),
     );

@@ -10,7 +10,7 @@ import { AuthService } from '@core/services/auth.service';
   template: `
     <nav class="navbar">
       <div class="navbar-brand">
-        <a routerLink="/dashboard">FinancePro</a>
+        <a routerLink="/">Nexo</a>
       </div>
       <div class="navbar-menu">
         <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
