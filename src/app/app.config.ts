@@ -34,10 +34,13 @@ const FinanceProPreset = definePreset(Aura, {
     },
   },
 });
-import { authInterceptor } from './core/interceptors/auth.interceptor';
-import { errorInterceptor } from './core/interceptors/error.interceptor';
+import { authInterceptor } from '@core/interceptors/auth.interceptor';
+import { errorInterceptor } from '@core/interceptors/error.interceptor';
 import { DialogService } from 'primeng/dynamicdialog';
 import { ConfirmationService, MessageService } from 'primeng/api';
+import { WORKSPACES } from '@core/services/workspace.service';
+import { FINANCE_WORKSPACE } from '@finance/finance.workspace';
+import { LIFE_WORKSPACE } from '@life/life.workspace';
 
 // Register es-MX locale
 registerLocaleData(localeEsMX, 'es-MX');
@@ -63,6 +66,8 @@ export const appConfig: ApplicationConfig = {
     ConfirmationService,
     MessageService,
     { provide: LOCALE_ID, useValue: 'es-MX' },
+    // Composition root: one workspace per domain (sidebar selector order).
+    { provide: WORKSPACES, useValue: [FINANCE_WORKSPACE, LIFE_WORKSPACE] },
   ],
 };
 

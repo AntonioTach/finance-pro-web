@@ -1,6 +1,6 @@
 import { Component, inject, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslationService, Lang } from '../../../core/services/translation.service';
+import { TranslationService, Lang } from '@core/services/translation.service';
 
 @Component({
   selector: 'app-lang-switcher',
@@ -32,7 +32,7 @@ import { TranslationService, Lang } from '../../../core/services/translation.ser
       gap: 3px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-color);
-      border-radius: 999px;
+      border-radius: var(--border-radius-full);
       padding: 3px;
     }
 
@@ -41,7 +41,7 @@ import { TranslationService, Lang } from '../../../core/services/translation.ser
       align-items: center;
       gap: 0.375rem;
       padding: 0.3rem 0.75rem;
-      border-radius: 999px;
+      border-radius: var(--border-radius-full);
       border: none;
       background: transparent;
       color: var(--text-muted);
@@ -61,7 +61,7 @@ import { TranslationService, Lang } from '../../../core/services/translation.ser
       &.active {
         background: var(--primary-subtle);
         color: var(--primary-light);
-        box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+        box-shadow: 0 2px 8px color-mix(in srgb, var(--primary-color) calc(20% * var(--glow-strength)), transparent);
       }
     }
 

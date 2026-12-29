@@ -1,0 +1,134 @@
+<div class="auth-page">
+
+  <!-- Left: Nexo constellation (one node per workspace) -->
+  <app-auth-brand mode="register" />
+
+  <!-- Right: Form panel -->
+  <div class="form-panel">
+    <div class="form-container">
+
+      <div class="form-top-bar">
+        <app-lang-switcher [compact]="true" />
+      </div>
+
+      <div class="form-header">
+        <h1>{{ 'auth.register.title' | translate }}</h1>
+        <p>{{ 'auth.register.subtitle' | translate }}</p>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="handleSubmit()" novalidate>
+
+        <div class="field">
+          <label for="name">{{ 'auth.register.name' | translate }}</label>
+          <div class="input-wrapper" [class.has-error]="registerForm.get('name')?.invalid && registerForm.get('name')?.touched">
+            <span class="input-prefix"><i class="pi pi-user"></i></span>
+            <input
+              id="name"
+              type="text"
+              formControlName="name"
+              [placeholder]="'auth.register.namePlaceholder' | translate"
+              autocomplete="name"
+            />
+          </div>
+          @if (registerForm.get('name')?.invalid && registerForm.get('name')?.touched) {
+            <div class="field-error" role="alert">
+              <i class="pi pi-exclamation-circle"></i> {{ 'auth.register.nameError' | translate }}
+            </div>
+          }
+        </div>
+
+        <div class="field">
+          <label for="email">{{ 'auth.register.email' | translate }}</label>
+          <div class="input-wrapper" [class.has-error]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+            <span class="input-prefix"><i class="pi pi-envelope"></i></span>
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              [placeholder]="'auth.login.emailPlaceholder' | translate"
+              autocomplete="email"
+            />
+          </div>
+          @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+            <div class="field-error" role="alert">
+              <i class="pi pi-exclamation-circle"></i> {{ 'auth.register.emailError' | translate }}
+            </div>
+          }
+        </div>
+
+        <div class="field">
+          <label for="password">{{ 'auth.register.password' | translate }}</label>
+          <div class="input-wrapper" [class.has-error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+            <span class="input-prefix"><i class="pi pi-lock"></i></span>
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              [placeholder]="'auth.register.passwordPlaceholder' | translate"
+              autocomplete="new-password"
+            />
+            <button
+              type="button"
+              class="input-suffix-btn"
+              (click)="togglePasswordVisibility()"
+              [attr.aria-label]="(showPassword ? 'auth.hidePassword' : 'auth.showPassword') | translate"
+              [attr.aria-pressed]="showPassword"
+            >
+              <i class="pi" [class.pi-eye]="!showPassword" [class.pi-eye-slash]="showPassword"></i>
+            </button>
+          </div>
+          @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+            <div class="field-error" role="alert">
+              <i class="pi pi-exclamation-circle"></i> {{ 'auth.register.passwordError' | translate }}
+            </div>
+          }
+        </div>
+
+        <div class="field">
+          <label for="currency">{{ 'auth.register.currency' | translate }}</label>
+          <div class="input-wrapper select-wrapper">
+            <span class="input-prefix"><i class="pi pi-dollar"></i></span>
+            <select id="currency" formControlName="currency">
+              <option value="USD">USD — Dollar</option>
+              <option value="EUR">EUR — Euro</option>
+              <option value="GBP">GBP — Pound</option>
+              <option value="MXN">MXN — Peso</option>
+            </select>
+          </div>
+        </div>
+
+        @if (errorMessage) {
+          <div class="alert-error" role="alert">
+            <i class="pi pi-shield"></i>
+            <span>{{ errorMessage }}</span>
+          </div>
+        }
+
+        <button
+          type="submit"
+          class="btn-submit"
+          [disabled]="registerForm.invalid || isLoading"
+          [class.loading]="isLoading"
+        >
+          @if (isLoading) {
+            <i class="pi pi-spin pi-spinner"></i>
+          }
+          <span>{{ (isLoading ? 'auth.register.submitting' : 'auth.register.submit') | translate }}</span>
+          @if (!isLoading) {
+            <i class="pi pi-arrow-right"></i>
+          }
+        </button>
+
+      </form>
+
+      <p class="form-footer">
+        {{ 'auth.register.hasAccount' | translate }}
+        <a routerLink="/auth/login">{{ 'auth.register.login' | translate }}</a>
+      </p>
+
+      <p class="spaces-note">{{ 'auth.spacesNote' | translate }}</p>
+
+    </div>
+  </div>
+
+</div>

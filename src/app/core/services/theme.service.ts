@@ -1,6 +1,6 @@
 import { Injectable, signal, effect } from '@angular/core';
 
-export type ThemeId = 'dark' | 'light' | 'sand' | 'midnight' | 'ocean' | 'aurora' | 'pink-light' | 'violet' | 'ice' | 'graphite';
+export type ThemeId = 'dark' | 'light' | 'sand' | 'midnight' | 'ocean' | 'aurora' | 'pink-light' | 'violet' | 'ice' | 'graphite' | 'mono';
 
 export interface Theme {
   id: ThemeId;
@@ -15,7 +15,121 @@ export interface Theme {
   vars: Record<string, string>;
 }
 
+/**
+ * UI style = shape and effects (corners, shadows, glows, gradients, glass),
+ * independent from the theme (colors). Any style works with any theme.
+ */
+export type UiStyleId = 'luminoso' | 'minimal' | 'sereno';
+
+export interface UiStyle {
+  id: UiStyleId;
+  /** CSS variables this style sets on top of the theme, derived from its colors. */
+  overrides(vars: Record<string, string>, isDark: boolean): Record<string, string>;
+}
+
+export const UI_STYLES: UiStyle[] = [
+  {
+    // The original look: rounded, gradients, glows and glass.
+    id: 'luminoso',
+    overrides: () => ({
+      '--radius-scale': '1',
+      '--glow-strength': '1',
+      '--glass-blur': '20px',
+    }),
+  },
+  {
+    // Flat: solid colors, no glows, soft shadows, tighter corners, no blur.
+    id: 'minimal',
+    overrides: (v, isDark) => {
+      const a = isDark ? [0.25, 0.3, 0.35, 0.4] : [0.05, 0.07, 0.09, 0.12];
+      return {
+        '--radius-scale': '0.5',
+        '--glow-strength': '0',
+        '--glass-blur': '0px',
+        '--glass-shadow': 'none',
+        '--gradient-primary': v['--primary-color'] ?? 'var(--primary-color)',
+        '--gradient-hero': v['--bg-secondary'] ?? 'var(--bg-secondary)',
+        '--gradient-income': 'var(--success-color)',
+        '--gradient-expense': 'var(--danger-color)',
+        '--primary-glow': 'transparent',
+        '--shadow-glow': 'none',
+        '--shadow-glow-success': 'none',
+        '--shadow-glow-danger': 'none',
+        '--shadow-sm': `0 1px 2px rgba(0, 0, 0, ${a[0]})`,
+        '--shadow-md': `0 1px 3px rgba(0, 0, 0, ${a[1]})`,
+        '--shadow-lg': `0 2px 8px rgba(0, 0, 0, ${a[2]})`,
+        '--shadow-xl': `0 4px 16px rgba(0, 0, 0, ${a[3]})`,
+      };
+    },
+  },
+  {
+    // Soft UI: generous corners, wide diffuse shadows tinted with the theme's
+    // primary (not grey), near-invisible borders, gentle glows. Calm and airy;
+    // shadows stay light so they never compete with the data.
+    id: 'sereno',
+    overrides: (v, isDark) => {
+      const p = v['--primary-color'] ?? 'var(--primary-color)';
+      const tint = (pct: number) => `color-mix(in srgb, ${p} ${pct}%, transparent)`;
+      const k = isDark ? [0.35, 0.4, 0.45] : [0.04, 0.05, 0.06];
+      return {
+        '--radius-scale': '1.5',
+        '--glow-strength': '0.6',
+        '--glass-blur': '24px',
+        '--border-color': isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)',
+        '--border-hover': tint(30),
+        '--soft-fill': isDark ? 'rgba(255, 255, 255, 0.04)' : tint(5),
+        '--shadow-sm': `0 1px 2px rgba(0, 0, 0, ${k[0]}), 0 4px 12px -2px ${tint(8)}`,
+        '--shadow-md': `0 1px 3px rgba(0, 0, 0, ${k[1]}), 0 10px 30px -6px ${tint(14)}`,
+        '--shadow-lg': `0 2px 6px rgba(0, 0, 0, ${k[2]}), 0 22px 48px -12px ${tint(20)}`,
+        '--shadow-xl': `0 4px 10px rgba(0, 0, 0, ${k[2]}), 0 32px 64px -16px ${tint(24)}`,
+      };
+    },
+  },
+];
+
+/** Every variable any style may set inline: cleared before applying a new combination. */
+const STYLE_KEYS = Array.from(
+  new Set(UI_STYLES.flatMap((st) => Object.keys(st.overrides({}, true)))),
+);
+
+const LIGHT_THEMES: ThemeId[] = ['light', 'sand', 'pink-light', 'ice', 'mono'];
+
 export const THEMES: Theme[] = [
+
+  {
+    // Pure black & white: the accent is ink itself. Semantic colors (income,
+    // expense, warnings) keep their hue so meaning is never lost.
+    id: 'mono',
+    name: 'Mono',
+    description: 'Blanco y negro puro',
+    preview: { bg: '#ffffff', card: '#f5f5f5', accent: '#111111', text: '#0a0a0a' },
+    vars: {
+      '--bg-color': '#ffffff',
+      '--bg-secondary': '#f5f5f5',
+      '--bg-elevated': '#ffffff',
+      '--bg-input': '#ffffff',
+      '--bg-hover': 'rgba(0, 0, 0, 0.05)',
+      '--text-color': '#0a0a0a',
+      '--text-secondary': '#525252',
+      '--text-muted': '#8a8a8a',
+      '--border-color': 'rgba(0, 0, 0, 0.12)',
+      '--border-hover': 'rgba(0, 0, 0, 0.3)',
+      '--primary-color': '#111111',
+      '--primary-hover': '#333333',
+      '--primary-light': '#000000',
+      '--primary-subtle': 'rgba(0, 0, 0, 0.06)',
+      '--primary-glow': 'rgba(0, 0, 0, 0.12)',
+      '--secondary-color': '#525252',
+      '--gradient-primary': 'linear-gradient(135deg, #111111 0%, #3f3f3f 100%)',
+      '--gradient-hero': 'linear-gradient(135deg, #fafafa 0%, #efefef 100%)',
+      '--glass-bg': 'rgba(0, 0, 0, 0.02)',
+      '--glass-bg-stronger': 'rgba(0, 0, 0, 0.04)',
+      '--glass-border': 'rgba(0, 0, 0, 0.1)',
+      '--shadow-sm': '0 1px 3px rgba(0, 0, 0, 0.08)',
+      '--shadow-md': '0 4px 14px rgba(0, 0, 0, 0.08)',
+      '--shadow-lg': '0 8px 28px rgba(0, 0, 0, 0.1)',
+    },
+  },
 
   {
     id: 'light',
@@ -346,47 +460,57 @@ export const THEMES: Theme[] = [
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private _currentTheme = signal<ThemeId>('dark');
+  private _currentStyle = signal<UiStyleId>('luminoso');
   readonly currentTheme = this._currentTheme.asReadonly();
+  readonly currentStyle = this._currentStyle.asReadonly();
   readonly themes = THEMES;
+  readonly styles = UI_STYLES;
 
   constructor() {
-    // Apply default until user profile loads
-    this.applyTheme('dark');
+    // Apply defaults until the user profile loads
+    this.apply('dark', 'luminoso');
   }
 
-  /** Apply theme locally (no API call). Called by AuthService on login/init. */
+  /** Apply a theme (colors) locally, keeping the current style. Called by AuthService on login/init. */
   setTheme(id: ThemeId): void {
-    this.applyTheme(id);
+    this.apply(id, this._currentStyle());
   }
 
-  private applyTheme(id: ThemeId): void {
-    const theme = THEMES.find(t => t.id === id);
-    if (!theme) return;
+  /** Apply a UI style (shape/effects) locally, keeping the current theme. */
+  setStyle(id: UiStyleId): void {
+    this.apply(this._currentTheme(), id);
+  }
+
+  private apply(themeId: ThemeId, styleId: UiStyleId): void {
+    const theme = THEMES.find((t) => t.id === themeId);
+    const style = UI_STYLES.find((st) => st.id === styleId);
+    if (!theme || !style) return;
 
     const root = document.documentElement;
+    const isDark = !LIGHT_THEMES.includes(themeId);
 
-    // Apply CSS variables
-    for (const [key, value] of Object.entries(theme.vars)) {
+    // Drop whatever the previous style set, so the theme's own values come back.
+    for (const key of STYLE_KEYS) root.style.removeProperty(key);
+
+    // Theme colors first, then the style's overrides on top.
+    const vars = { ...theme.vars, ...style.overrides(theme.vars, isDark) };
+    for (const [key, value] of Object.entries(vars)) {
       root.style.setProperty(key, value);
     }
 
-    // Toggle dark-mode class for PrimeNG
-    const lightThemes: ThemeId[] = ['light', 'sand', 'pink-light', 'ice'];
-    if (lightThemes.includes(id)) {
-      root.classList.remove('dark-mode');
-    } else {
-      root.classList.add('dark-mode');
-    }
+    // Toggle dark-mode class for PrimeNG; data-style for rules that aren't variables.
+    root.classList.toggle('dark-mode', isDark);
+    root.dataset['style'] = styleId;
 
     // Update PrimeNG surface variables
-    this.updatePrimengSurfaces(theme);
+    this.updatePrimengSurfaces(vars);
 
-    this._currentTheme.set(id);
+    this._currentTheme.set(themeId);
+    this._currentStyle.set(styleId);
   }
 
-  private updatePrimengSurfaces(theme: Theme): void {
+  private updatePrimengSurfaces(v: Record<string, string>): void {
     const root = document.documentElement;
-    const v = theme.vars;
 
     // ── Legacy PrimeNG surface tokens (v5/v6 compat) ──────────
     root.style.setProperty('--surface-ground',    v['--bg-color']     ?? '');

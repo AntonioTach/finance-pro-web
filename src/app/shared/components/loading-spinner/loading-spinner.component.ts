@@ -42,9 +42,9 @@ import { Component } from '@angular/core';
         border-radius: 50%;
         border: 3px solid transparent;
         border-top-color: #6366f1;
-        border-right-color: rgba(99, 102, 241, 0.3);
+        border-right-color: color-mix(in srgb, var(--primary-color) 30%, transparent);
         animation: spin 0.7s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        box-shadow: 0 0 16px rgba(99, 102, 241, 0.3);
+        box-shadow: 0 0 16px color-mix(in srgb, var(--primary-color) calc(30% * var(--glow-strength)), transparent);
       }
 
       .spinner-label {

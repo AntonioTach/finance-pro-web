@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform, inject } from '@angular/core';
-import { TranslationService } from '../../core/services/translation.service';
+import { TranslationService } from '@core/services/translation.service';
 
 /**
  * Translates a key using the current language.

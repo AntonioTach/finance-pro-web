@@ -8,8 +8,8 @@
   --primary-hover:        #5457e8;
   --primary-light:        #818cf8;
   --primary-dark:         #4f46e5;
-  --primary-subtle:       rgba(99, 102, 241, 0.12);
-  --primary-glow:         rgba(99, 102, 241, 0.25);
+  --primary-subtle:       color-mix(in srgb, var(--primary-color) 12%, transparent);
+  --primary-glow:         color-mix(in srgb, var(--primary-color) calc(25% * var(--glow-strength)), transparent);
   --secondary-color:      #8b5cf6;
   --accent-color:         #06b6d4;
 
@@ -42,7 +42,7 @@
 
   // ── Borders ───────────────────────────────────────────────
   --border-color:         rgba(255, 255, 255, 0.08);
-  --border-focus:         rgba(99, 102, 241, 0.5);
+  --border-focus:         color-mix(in srgb, var(--primary-color) 50%, transparent);
   --border-hover:         rgba(255, 255, 255, 0.15);
 
   // ── Shadows ───────────────────────────────────────────────
@@ -50,7 +50,7 @@
   --shadow-md:            0 4px 16px rgba(0, 0, 0, 0.5);
   --shadow-lg:            0 8px 32px rgba(0, 0, 0, 0.6);
   --shadow-xl:            0 20px 60px rgba(0, 0, 0, 0.7);
-  --shadow-glow:          0 0 40px rgba(99, 102, 241, 0.2);
+  --shadow-glow:          0 0 40px color-mix(in srgb, var(--primary-color) calc(20% * var(--glow-strength)), transparent);
   --shadow-glow-success:  0 0 30px rgba(16, 185, 129, 0.2);
   --shadow-glow-danger:   0 0 30px rgba(244, 63, 94, 0.2);
 
@@ -72,13 +72,19 @@
   --glass-blur:           20px;
   --glass-shadow:         0 8px 32px rgba(0, 0, 0, 0.4);
 
+  // ── Style knobs (set per UI style by ThemeService) ────────
+  // Luminoso = 1 / 1 (the original look). Minimal shrinks corners and turns
+  // brand glows off. Every radius / glow in the app is multiplied by these.
+  --radius-scale:         1;
+  --glow-strength:        1;
+
   // ── Border Radius ─────────────────────────────────────────
-  --border-radius-xs:     4px;
-  --border-radius-sm:     8px;
-  --border-radius:        12px;
-  --border-radius-lg:     16px;
-  --border-radius-xl:     20px;
-  --border-radius-2xl:    24px;
+  --border-radius-xs:     calc(4px * var(--radius-scale));
+  --border-radius-sm:     calc(8px * var(--radius-scale));
+  --border-radius:        calc(12px * var(--radius-scale));
+  --border-radius-lg:     calc(16px * var(--radius-scale));
+  --border-radius-xl:     calc(20px * var(--radius-scale));
+  --border-radius-2xl:    calc(24px * var(--radius-scale));
   --border-radius-full:   9999px;
 
   // ── Spacing (4px base) ────────────────────────────────────

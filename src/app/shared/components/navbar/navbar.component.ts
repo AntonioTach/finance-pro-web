@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { AuthService } from '../../../core/services/auth.service';
+import { AuthService } from '@core/services/auth.service';
 
 @Component({
   selector: 'app-navbar',
@@ -10,7 +10,7 @@ import { AuthService } from '../../../core/services/auth.service';
   template: `
     <nav class="navbar">
       <div class="navbar-brand">
-        <a routerLink="/dashboard">FinancePro</a>
+        <a routerLink="/">Nexo</a>
       </div>
       <div class="navbar-menu">
         <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>

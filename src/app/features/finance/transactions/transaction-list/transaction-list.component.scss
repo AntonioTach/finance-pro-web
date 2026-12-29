@@ -1,0 +1,190 @@
+// ============================================================
+// Transactions — Modern Dark
+// ============================================================
+
+.transaction-list-page {
+  padding: 1.75rem;
+
+  @media (max-width: 768px) { padding: 1rem; }
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  h1 {
+    margin: 0;
+    font-size: 1.875rem;
+    font-weight: 800;
+    color: var(--text-color);
+    letter-spacing: -0.03em;
+  }
+}
+
+// ── Table cells ───────────────────────────────────────────────
+.category-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.category-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.description-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.description {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--text-color);
+}
+
+.notes {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+// ── MSI badge ─────────────────────────────────────────────────
+.msi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: color-mix(in srgb, var(--primary-color) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary-color) 25%, transparent);
+  border-radius: calc(6px * var(--radius-scale));
+  padding: 0.15rem 0.5rem 0.15rem 0.4rem;
+  margin-top: 0.2rem;
+  width: fit-content;
+
+  i {
+    font-size: 0.7rem;
+    color: var(--primary-light, #818cf8);
+  }
+}
+
+.msi-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--primary-light, #818cf8);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.msi-bar-track {
+  width: 40px;
+  height: 4px;
+  background: color-mix(in srgb, var(--primary-color) 20%, transparent);
+  border-radius: calc(99px * var(--radius-scale));
+  overflow: hidden;
+}
+
+.msi-bar-fill {
+  height: 100%;
+  background: var(--primary-light, #818cf8);
+  border-radius: calc(99px * var(--radius-scale));
+  transition: width 300ms ease;
+}
+
+.amount {
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+}
+
+.amount.income { color: var(--success-color); }
+.amount.expense { color: var(--danger-color); }
+
+.action-buttons {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: center;
+}
+
+.text-right  { text-align: right; }
+.text-center { text-align: center; }
+
+// ── PrimeNG table overrides ───────────────────────────────────
+:host ::ng-deep {
+  .p-datatable {
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+
+    .p-datatable-header {
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    .p-datatable-thead > tr > th {
+      background: var(--bg-secondary) !important;
+      color: var(--text-muted) !important;
+      font-size: 0.7rem !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      border-color: var(--border-color) !important;
+      padding: 0.875rem 1rem !important;
+    }
+
+    .p-datatable-tbody > tr {
+      background: var(--bg-elevated) !important;
+      color: var(--text-color) !important;
+      border-color: var(--border-color) !important;
+
+      td {
+        border-color: var(--border-color) !important;
+        padding: 1rem !important;
+      }
+
+      &:hover {
+        background: var(--bg-hover) !important;
+      }
+    }
+
+    .p-datatable-tbody > tr:nth-child(even),
+    .p-datatable-tbody > tr.p-row-even {
+      background: var(--bg-secondary) !important;
+    }
+  }
+
+  // Paginator
+  .p-paginator {
+    background: var(--bg-secondary) !important;
+    border-top: 1px solid var(--border-color) !important;
+    padding: 0.75rem 1rem !important;
+    font-size: 0.85rem !important;
+    color: var(--text-secondary) !important;
+
+    .p-paginator-current {
+      color: var(--text-muted) !important;
+      font-size: 0.8rem !important;
+    }
+
+    .p-paginator-element {
+      color: var(--text-secondary) !important;
+      border-radius: var(--border-radius-sm) !important;
+      min-width: 32px !important;
+      height: 32px !important;
+
+      &:hover {
+        background: var(--bg-hover) !important;
+      }
+
+      &.p-highlight {
+        background: var(--primary-subtle) !important;
+        color: var(--primary-light) !important;
+      }
+    }
+  }
+}
