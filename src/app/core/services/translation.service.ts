@@ -1,5 +1,7 @@
 import { Injectable, signal, computed } from '@angular/core';
-import { TRANSLATIONS, Lang } from '../i18n/translations';
+import { Lang } from '../i18n/i18n.types';
+// Composition root: the merged dictionaries of every domain.
+import { TRANSLATIONS } from '../../app.i18n';
 export type { Lang };
 
 @Injectable({ providedIn: 'root' })

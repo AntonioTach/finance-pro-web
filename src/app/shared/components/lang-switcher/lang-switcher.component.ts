@@ -1,6 +1,6 @@
 import { Component, inject, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TranslationService, Lang } from '../../../core/services/translation.service';
+import { TranslationService, Lang } from '@core/services/translation.service';
 
 @Component({
   selector: 'app-lang-switcher',

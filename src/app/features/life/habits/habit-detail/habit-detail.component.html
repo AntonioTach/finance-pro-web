@@ -1,0 +1,101 @@
+<p-toast />
+<p-confirmdialog />
+
+<div class="page">
+  <a class="back-link" routerLink="/life/habits"><i class="pi pi-arrow-left"></i> {{ 'habits.back' | translate }}</a>
+
+  @if (detail(); as d) {
+    <!-- Header -->
+    <div class="page-header">
+      <div>
+        <h1>{{ d.habit.name }}</h1>
+        <p>{{ d.habit.purpose }}</p>
+        <p class="meta">
+          @if (d.habit.category) { {{ 'habits.category.' + d.habit.category | translate }} · }
+          {{ 'habits.complexity.' + d.habit.complexity | translate }} · {{ sinceLabel() }}
+          @if (!d.habit.isActive) { · {{ 'habits.archivedBadge' | translate }} }
+        </p>
+      </div>
+      <p-button [label]="'habits.edit' | translate" icon="pi pi-pencil" severity="secondary" [outlined]="true"
+        [routerLink]="['/life/habits', id, 'edit']" />
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="panel stat"><strong>{{ d.consistencyPercentage }}%</strong><span>{{ 'habits.stats.consistency' | translate }}</span></div>
+      <div class="panel stat"><strong>{{ d.currentStreak }} 🔥</strong><span>{{ 'habits.stats.current' | translate }}</span></div>
+      <div class="panel stat"><strong>{{ d.bestStreak }}</strong><span>{{ 'habits.stats.best' | translate }}</span></div>
+    </div>
+
+    <!-- Today -->
+    @if (d.habit.isActive) {
+      <div class="panel">
+        <h2>{{ 'habits.today' | translate }}</h2>
+        @if (d.habit.unit) {
+          <div class="quantity">
+            <p-inputNumber [(ngModel)]="quantity" [min]="0" [placeholder]="'habits.quantity' | translate"
+              inputStyleClass="qty-input" />
+            <span class="muted">{{ d.habit.unit }}</span>
+          </div>
+        }
+        <div class="actions">
+          @if (todayLog()?.completed) {
+            <p-button severity="secondary" [outlined]="true" [disabled]="busy()" (onClick)="mark(false)"
+              [label]="('habits.unmark' | translate) + (todayLog()?.usedMinimum ? ' ' + ('habits.unmarkMinimum' | translate) : '')" />
+          } @else {
+            <p-button icon="pi pi-check" [label]="'habits.done' | translate" [disabled]="busy()" (onClick)="mark(true)" />
+            <p-button severity="secondary" [outlined]="true" [label]="minimumLabel()" [disabled]="busy()"
+              (onClick)="mark(true, true)" />
+          }
+          @if (d.graceDayAvailable) {
+            <p-button severity="secondary" [text]="true" icon="pi pi-replay" [label]="'habits.useGrace' | translate"
+              [title]="'habits.graceHint' | translate" [disabled]="busy()" (onClick)="useGraceDay()" />
+          }
+        </div>
+      </div>
+    }
+
+    <!-- History -->
+    <div class="panel">
+      <h2>{{ 'habits.history' | translate }}</h2>
+      <app-habit-heatmap [logs]="d.logs" [startDate]="d.habit.startDate" [editable]="true" (dayClick)="onDayClick($event)" />
+    </div>
+
+    <!-- Plan -->
+    @if (plan().length) {
+      <div class="panel plan">
+        <h2>{{ 'habits.plan' | translate }}</h2>
+        @for (f of plan(); track f.labelKey) {
+          <p><span class="muted">{{ f.labelKey | translate }}:</span> {{ f.value }}</p>
+        }
+      </div>
+    }
+
+    <!-- Tips -->
+    @if (tips().length) {
+      <div class="tips">
+        <h2 class="section">{{ 'habits.tipsForHabit' | translate }}</h2>
+        @for (t of tips(); track t.id) {
+          <app-tip-card [tip]="t" titleKey="habits.tip" />
+        }
+      </div>
+    }
+
+    <!-- Notes -->
+    <div class="panel">
+      <h2>{{ 'habits.notes' | translate }}</h2>
+      <app-habit-notes [habitId]="id" />
+    </div>
+
+    <!-- Archive / delete -->
+    <div class="footer-actions">
+      <p-button severity="secondary" [outlined]="true" [disabled]="busy()" (onClick)="toggleArchive()"
+        [icon]="d.habit.isActive ? 'pi pi-inbox' : 'pi pi-replay'"
+        [label]="(d.habit.isActive ? 'habits.archive' : 'habits.unarchive') | translate" />
+      <p-button severity="danger" [outlined]="true" icon="pi pi-trash" [label]="'habits.delete' | translate"
+        (onClick)="remove()" />
+    </div>
+  } @else {
+    <app-loading-spinner />
+  }
+</div>

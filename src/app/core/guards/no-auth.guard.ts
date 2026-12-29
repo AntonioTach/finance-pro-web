@@ -10,7 +10,7 @@ export const noAuthGuard: CanActivateFn = (route, state) => {
     return true;
   }
 
-  router.navigate(['/dashboard']);
+  router.navigate(['/']);
   return false;
 };
 

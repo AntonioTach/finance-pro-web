@@ -1,0 +1,65 @@
+.meta {
+  font-size: 0.78rem !important;
+  margin-top: 0.35rem !important;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.stat {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  strong { font-size: 1.5rem; color: var(--text-color); }
+  span { font-size: 0.75rem; color: var(--text-secondary); }
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+
+  ::ng-deep .qty-input { width: 8rem; }
+}
+
+.actions,
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.footer-actions {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.plan p {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+  color: var(--text-color);
+}
+
+.tips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.section {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-color);
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .stats { gap: 0.5rem; }
+  .stat strong { font-size: 1.2rem; }
+}

@@ -1,0 +1,133 @@
+<p-toast />
+
+<div class="page">
+  <a class="back-link" [routerLink]="id ? ['/life/habits', id] : ['/life/habits']">
+    <i class="pi pi-arrow-left"></i> {{ 'habits.back' | translate }}
+  </a>
+  <div class="page-header">
+    <h1>{{ (id ? 'habits.form.editTitle' : 'habits.form.newTitle') | translate }}</h1>
+  </div>
+
+  @if (loading()) {
+    <app-loading-spinner />
+  } @else {
+    <form class="form" (ngSubmit)="save()" novalidate>
+      <!-- Essentials -->
+      <fieldset class="panel">
+        <legend>{{ 'habits.form.essentials' | translate }}</legend>
+        <div class="field">
+          <label for="name">{{ 'habits.form.name' | translate }} *</label>
+          <input pInputText id="name" name="name" [(ngModel)]="model.name" [placeholder]="'habits.form.namePh' | translate"
+            [class.ng-invalid]="submitted() && !model.name.trim()" [class.ng-dirty]="submitted()" />
+        </div>
+        <div class="field">
+          <label for="purpose">{{ 'habits.form.purpose' | translate }} *</label>
+          <input pInputText id="purpose" name="purpose" [(ngModel)]="model.purpose"
+            [placeholder]="'habits.form.purposePh' | translate"
+            [class.ng-invalid]="submitted() && !model.purpose.trim()" [class.ng-dirty]="submitted()" />
+        </div>
+        <div class="field">
+          <label for="minimum">{{ 'habits.form.minimum' | translate }} *</label>
+          <input pInputText id="minimum" name="minimumVersion" [(ngModel)]="model.minimumVersion"
+            [placeholder]="'habits.form.minimumPh' | translate"
+            [class.ng-invalid]="submitted() && !model.minimumVersion.trim()" [class.ng-dirty]="submitted()" />
+          <small class="muted">{{ 'habits.form.minimumHint' | translate }}</small>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="complexity">{{ 'habits.form.complexity' | translate }}</label>
+            <p-select inputId="complexity" name="complexity" [(ngModel)]="model.complexity" [options]="complexityOptions"
+              optionValue="value" [fluid]="true">
+              <ng-template #selectedItem let-o>{{ o.labelKey | translate }}</ng-template>
+              <ng-template #item let-o>{{ o.labelKey | translate }}</ng-template>
+            </p-select>
+          </div>
+          <div class="field">
+            <label for="category">{{ 'habits.form.category' | translate }}</label>
+            <p-select inputId="category" name="category" [(ngModel)]="model.category" [options]="categoryOptions"
+              optionValue="value" [showClear]="true" [placeholder]="'habits.category.none' | translate" [fluid]="true">
+              <ng-template #selectedItem let-o>{{ o.labelKey | translate }}</ng-template>
+              <ng-template #item let-o>{{ o.labelKey | translate }}</ng-template>
+            </p-select>
+          </div>
+        </div>
+        @if (!id) {
+          <div class="field">
+            <label for="startDate">{{ 'habits.form.startDate' | translate }}</label>
+            <p-datepicker inputId="startDate" name="startDate" [(ngModel)]="model.startDate" dateFormat="dd/mm/yy"
+              [showIcon]="true" [fluid]="true" />
+          </div>
+        }
+      </fieldset>
+
+      <!-- Make it obvious -->
+      <fieldset class="panel">
+        <legend>{{ 'habits.form.obvious' | translate }}</legend>
+        <div class="field">
+          <label for="anchor">{{ 'habits.form.anchor' | translate }}</label>
+          <input pInputText id="anchor" name="anchorHabit" [(ngModel)]="model.anchorHabit"
+            [placeholder]="'habits.form.anchorPh' | translate" />
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="time">{{ 'habits.form.time' | translate }}</label>
+            <input pInputText type="time" id="time" name="reminderTime" [(ngModel)]="model.reminderTime" />
+          </div>
+          <div class="field">
+            <label for="context">{{ 'habits.form.context' | translate }}</label>
+            <input pInputText id="context" name="reminderContext" [(ngModel)]="model.reminderContext"
+              [placeholder]="'habits.form.contextPh' | translate" />
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- If → then -->
+      <fieldset class="panel">
+        <legend>{{ 'habits.form.ifThen' | translate }}</legend>
+        <div class="field">
+          <label for="if">{{ 'habits.form.if' | translate }}</label>
+          <input pInputText id="if" name="ifObstacle" [(ngModel)]="model.ifObstacle" [placeholder]="'habits.form.ifPh' | translate" />
+        </div>
+        <div class="field">
+          <label for="then">{{ 'habits.form.then' | translate }}</label>
+          <input pInputText id="then" name="thenSolution" [(ngModel)]="model.thenSolution"
+            [placeholder]="'habits.form.thenPh' | translate" />
+        </div>
+      </fieldset>
+
+      <!-- Measurement and reward -->
+      <fieldset class="panel">
+        <legend>{{ 'habits.form.measure' | translate }}</legend>
+        <div class="row">
+          <div class="field">
+            <label for="unit">{{ 'habits.form.unit' | translate }}</label>
+            <input pInputText id="unit" name="unit" [(ngModel)]="model.unit" [placeholder]="'habits.form.unitPh' | translate" />
+            <small class="muted">{{ 'habits.form.unitHint' | translate }}</small>
+          </div>
+          <div class="field">
+            <label for="reward">{{ 'habits.form.reward' | translate }}</label>
+            <input pInputText id="reward" name="pairedReward" [(ngModel)]="model.pairedReward"
+              [placeholder]="'habits.form.rewardPh' | translate" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="goal">{{ 'habits.form.goal' | translate }}</label>
+            <input pInputText id="goal" name="goalDescription" [(ngModel)]="model.goalDescription"
+              [placeholder]="'habits.form.goalPh' | translate" />
+          </div>
+          <div class="field">
+            <label for="goalDate">{{ 'habits.form.goalDate' | translate }}</label>
+            <p-datepicker inputId="goalDate" name="goalTargetDate" [(ngModel)]="model.goalTargetDate" dateFormat="dd/mm/yy"
+              [showIcon]="true" [showClear]="true" [fluid]="true" />
+          </div>
+        </div>
+      </fieldset>
+
+      <div>
+        <p-button type="submit" icon="pi pi-check" [loading]="saving()"
+          [label]="(id ? 'habits.form.save' : 'habits.form.create') | translate" />
+      </div>
+    </form>
+  }
+</div>

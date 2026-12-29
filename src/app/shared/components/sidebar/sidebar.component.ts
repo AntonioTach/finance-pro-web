@@ -1,35 +1,52 @@
-import { Component, inject, input, output, computed, OnInit } from '@angular/core';
-import { RouterLink, RouterLinkActive, Router, NavigationEnd } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { Component, Injector, inject, input, output, computed, OnInit } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { CommonModule, NgComponentOutlet } from '@angular/common';
 import { TooltipModule } from 'primeng/tooltip';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { filter, map } from 'rxjs';
-import { AuthService } from '../../../core/services/auth.service';
+import { AuthService } from '@core/services/auth.service';
 import { TranslatePipe } from '../../pipes/translate.pipe';
-import { FinancialTipComponent } from '../financial-tip/financial-tip.component';
-import { BudgetAlertStateService } from '../../../features/budgets/services/budget-alert-state.service';
-
-interface NavItem {
-  labelKey: string;
-  icon: string;
-  route: string;
-  badgeRoute?: string; // route prefix that shows this nav item's badge
-}
+import {
+  COMMON_NAV_ITEMS,
+  NavBadgeSource,
+  NavItem,
+  WorkspaceService,
+} from '@core/services/workspace.service';
 
 @Component({
   selector: 'app-sidebar',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive, TooltipModule, TranslatePipe, FinancialTipComponent],
+  imports: [CommonModule, NgComponentOutlet, RouterLink, RouterLinkActive, TooltipModule, TranslatePipe],
   template: `
     <aside class="sidebar" [class.collapsed]="isCollapsed()">
       <!-- Logo -->
       <div class="sidebar-header">
         <div class="logo" [class.logo-centered]="isCollapsed()">
           <div class="logo-mark">
-            <i class="pi pi-chart-line"></i>
+            <i class="pi" [ngClass]="workspace.current().icon"></i>
           </div>
           @if (!isCollapsed()) {
-            <span class="logo-text">FinancePro</span>
+            <span class="logo-text">{{ workspace.current().brand }}</span>
+          }
+        </div>
+
+        <!-- Workspace selector -->
+        <div class="ws-switch" [class.ws-switch-collapsed]="isCollapsed()" role="tablist"
+             [attr.aria-label]="'workspace.switch' | translate">
+          @for (ws of workspace.workspaces; track ws.id) {
+            <button
+              type="button"
+              role="tab"
+              class="ws-option"
+              [class.active]="ws.id === workspace.currentId()"
+              [attr.aria-selected]="ws.id === workspace.currentId()"
+              [pTooltip]="isCollapsed() ? (ws.labelKey | translate) : ''"
+              tooltipPosition="right"
+              (click)="workspace.switchTo(ws.id)"
+            >
+              <i class="pi" [ngClass]="ws.icon"></i>
+              @if (!isCollapsed()) {
+                <span>{{ ws.labelKey | translate }}</span>
+              }
+            </button>
           }
         </div>
       </div>
@@ -37,7 +54,7 @@ interface NavItem {
       <!-- Navigation -->
       <nav class="sidebar-nav">
         <div class="nav-section">
-          @for (item of navItems; track item.route) {
+          @for (item of navItems(); track item.route) {
             <a
               [routerLink]="item.route"
               routerLinkActive="active"
@@ -47,8 +64,8 @@ interface NavItem {
             >
               <span class="nav-icon-wrap">
                 <i class="pi" [ngClass]="item.icon"></i>
-                @if (item.badgeRoute && alertState.unreadCount() > 0) {
-                  <span class="nav-badge">{{ alertState.unreadCount() }}</span>
+                @if (badgeCount(item); as count) {
+                  <span class="nav-badge">{{ count }}</span>
                 }
               </span>
               @if (!isCollapsed()) {
@@ -62,11 +79,13 @@ interface NavItem {
         </div>
       </nav>
 
-      <!-- Financial Tip -->
-      <div class="sidebar-tip" [class.tip-collapsed]="isCollapsed()">
-        <div class="tip-divider"></div>
-        <app-financial-tip [isCollapsed]="isCollapsed()" />
-      </div>
+      <!-- Workspace widget (e.g. the financial tip) -->
+      @if (workspace.current().sidebarWidget; as widget) {
+        <div class="sidebar-tip" [class.tip-collapsed]="isCollapsed()">
+          <div class="tip-divider"></div>
+          <ng-container *ngComponentOutlet="widget; inputs: { isCollapsed: isCollapsed() }" />
+        </div>
+      }
 
       <!-- Footer -->
       <div class="sidebar-footer">
@@ -123,6 +142,55 @@ interface NavItem {
       padding: 1.25rem 1rem;
       border-bottom: 1px solid var(--border-color);
       flex-shrink: 0;
+    }
+
+    /* Workspace selector (segmented control) */
+    .ws-switch {
+      display: flex;
+      gap: 4px;
+      margin-top: 0.9rem;
+      padding: 4px;
+      border-radius: 10px;
+      background: var(--bg-hover);
+      border: 1px solid var(--border-color);
+    }
+
+    .ws-switch.ws-switch-collapsed {
+      flex-direction: column;
+    }
+
+    .ws-option {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.5rem;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-secondary);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 200ms ease;
+    }
+
+    .ws-option i { font-size: 0.85rem; }
+
+    .ws-option:hover { color: var(--text-color); }
+
+    .ws-option.active {
+      background: var(--bg-secondary);
+      color: var(--primary-light);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .ws-option:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 1px;
     }
 
     .logo {
@@ -354,47 +422,32 @@ interface NavItem {
   `],
 })
 export class SidebarComponent implements OnInit {
-  private authService         = inject(AuthService);
-  private router              = inject(Router);
-  readonly alertState         = inject(BudgetAlertStateService);
+  private authService = inject(AuthService);
+  private injector    = inject(Injector);
+  readonly workspace  = inject(WorkspaceService);
 
   isCollapsed = input<boolean>(false);
   toggleCollapse = output<void>();
 
-  private currentUrl = toSignal(
-    this.router.events.pipe(
-      filter(e => e instanceof NavigationEnd),
-      map(e => (e as NavigationEnd).urlAfterRedirects),
-    ),
-    { initialValue: this.router.url },
+  /** Active workspace's own items + the platform items (profile, settings). */
+  navItems = computed<NavItem[]>(() => [...this.workspace.current().navItems, ...COMMON_NAV_ITEMS]);
+
+  /** Badge sources declared by any workspace, resolved once (they are root services). */
+  private badges = new Map<NavItem, NavBadgeSource>(
+    this.workspace.workspaces
+      .flatMap((w) => w.navItems)
+      .filter((item) => item.badge)
+      .map((item) => [item, this.injector.get(item.badge!)] as const),
   );
 
   ngOnInit(): void {
-    this.alertState.refresh();
+    this.badges.forEach((source) => source.refresh());
   }
 
-  // showTip = computed(() => {
-  //   const url = this.currentUrl() ?? '';
-  //   return !url.startsWith('/profile') && !url.startsWith('/settings');
-  // });
-
-  navItems: NavItem[] = [
-    { labelKey: 'nav.dashboard',    icon: 'pi-home',          route: '/dashboard' },
-    { labelKey: 'nav.transactions', icon: 'pi-money-bill',    route: '/transactions' },
-    { labelKey: 'nav.accounts',     icon: 'pi-building-columns', route: '/accounts' },
-    { labelKey: 'nav.reconciliations', icon: 'pi-check-square', route: '/reconciliations' },
-    { labelKey: 'nav.cards',        icon: 'pi-credit-card',   route: '/cards' },
-    { labelKey: 'nav.cashFlow',     icon: 'pi-dollar',        route: '/cash-flow' },
-    { labelKey: 'nav.calendar',     icon: 'pi-calendar-plus', route: '/calendar' },
-    { labelKey: 'nav.msi',          icon: 'pi-percentage',    route: '/msi' },
-    { labelKey: 'nav.subscriptions',icon: 'pi-sync',          route: '/subscriptions' },
-    { labelKey: 'nav.debts',        icon: 'pi-arrows-h',      route: '/debts' },
-    { labelKey: 'nav.categories',   icon: 'pi-tags',          route: '/categories' },
-    { labelKey: 'nav.budgets',      icon: 'pi-wallet',        route: '/budgets', badgeRoute: '/budgets' },
-    { labelKey: 'nav.reports',      icon: 'pi-chart-bar',     route: '/reports' },
-    { labelKey: 'nav.profile',      icon: 'pi-user',          route: '/profile' },
-    { labelKey: 'nav.settings',     icon: 'pi-palette',       route: '/settings' },
-  ];
+  /** 0 hides the badge. */
+  badgeCount(item: NavItem): number {
+    return this.badges.get(item)?.unreadCount() ?? 0;
+  }
 
   handleLogout(): void {
     this.authService.logout();
