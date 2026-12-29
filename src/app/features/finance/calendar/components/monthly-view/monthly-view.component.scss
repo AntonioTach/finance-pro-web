@@ -87,7 +87,7 @@
   align-items: center;
   gap: 0.25rem;
   padding: 0.2rem 0.4rem;
-  border-radius: 4px;
+  border-radius: var(--border-radius-xs);
   font-size: 0.7rem;
   color: white;
   overflow: hidden;
@@ -313,7 +313,7 @@
 .legend-color {
   width: 12px;
   height: 12px;
-  border-radius: 3px;
+  border-radius: calc(3px * var(--radius-scale));
 }
 
 @media (max-width: 1024px) {
@@ -372,7 +372,7 @@
     font-size: 0.52rem;
     padding: 0.1rem 0.15rem;
     gap: 0.1rem;
-    border-radius: 3px;
+    border-radius: calc(3px * var(--radius-scale));
 
     i { display: none; }
     .event-title { font-size: 0.52rem; }

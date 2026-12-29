@@ -38,7 +38,7 @@
 .kpi-card {
   background: var(--bg-elevated);
   border: 1px solid var(--border-color);
-  border-radius: 14px;
+  border-radius: calc(14px * var(--radius-scale));
   padding: 1.1rem 1.25rem;
   display: flex;
   align-items: center;
@@ -48,7 +48,7 @@
 .kpi-icon {
   width: 42px;
   height: 42px;
-  border-radius: 10px;
+  border-radius: calc(10px * var(--radius-scale));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -56,7 +56,7 @@
 
   i { font-size: 1.05rem; color: #fff; }
 
-  &--primary { background: var(--gradient-primary); box-shadow: 0 4px 12px rgba(99,102,241,0.3); }
+  &--primary { background: var(--gradient-primary); box-shadow: 0 4px 12px color-mix(in srgb, var(--primary-color) calc(30% * var(--glow-strength)), transparent); }
   &--info    { background: linear-gradient(135deg, #06b6d4, #0284c7); box-shadow: 0 4px 12px rgba(6,182,212,0.3); }
   &--ok      { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 4px 12px rgba(34,197,94,0.3); }
   &--warning { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 12px rgba(245,158,11,0.3); }
@@ -100,9 +100,9 @@
   @media (max-width: 1024px) { grid-template-columns: 1fr; }
 }
 
-.chart-card { border-radius: 14px !important; }
+.chart-card { border-radius: calc(14px * var(--radius-scale)) !important; }
 .chart-card--wide { min-width: 0; }
-.section-card { border-radius: 14px !important; }
+.section-card { border-radius: calc(14px * var(--radius-scale)) !important; }
 
 .card-header-custom {
   display: flex;
@@ -191,7 +191,7 @@
   display: flex;
   flex-direction: column;
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: calc(10px * var(--radius-scale));
   overflow: hidden;
 }
 
@@ -225,7 +225,7 @@
 
 .compliance-badge {
   padding: 0.15rem 0.6rem;
-  border-radius: 999px;
+  border-radius: var(--border-radius-full);
   font-size: 0.7rem;
   font-weight: 700;
 
@@ -252,7 +252,7 @@
 .pct-badge {
   display: inline-block;
   padding: 0.15rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--border-radius-full);
   font-size: 0.75rem;
   font-weight: 700;
 
@@ -264,7 +264,7 @@
 .status-chip {
   display: inline-block;
   padding: 0.2rem 0.65rem;
-  border-radius: 999px;
+  border-radius: var(--border-radius-full);
   font-size: 0.72rem;
   font-weight: 700;
 

@@ -6,9 +6,9 @@
 
 /* Summary */
 .sub-summary {
-  background: var(--bg-hover, rgba(99, 102, 241, 0.05));
+  background: var(--bg-hover, color-mix(in srgb, var(--primary-color) 5%, transparent));
   border: 1px solid var(--surface-border);
-  border-radius: 10px;
+  border-radius: calc(10px * var(--radius-scale));
   padding: 0.875rem 1rem;
   display: flex;
   flex-direction: column;

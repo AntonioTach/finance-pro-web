@@ -40,6 +40,7 @@ export class AuthService {
   logout(): void {
     this.storageService.clear();
     this.currentUserSignal.set(null);
+    this.themeService.setStyle('luminoso');
     this.themeService.setTheme('dark');
     this.translationService.setLanguage('es');
     this.router.navigate(['/auth/login']);
@@ -74,6 +75,9 @@ export class AuthService {
   }
 
   private applyUserPreferences(user: User): void {
+    if (user.uiStyle) {
+      this.themeService.setStyle(user.uiStyle);
+    }
     if (user.theme) {
       this.themeService.setTheme(user.theme as ThemeId);
     }

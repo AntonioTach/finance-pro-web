@@ -60,7 +60,7 @@ export interface HeatmapDayClick {
     .cell {
       width: 16px;
       height: 16px;
-      border-radius: 4px;
+      border-radius: var(--border-radius-xs);
       border: none;
       padding: 0;
       cursor: default;
@@ -75,7 +75,7 @@ export interface HeatmapDayClick {
     .cell.editable:hover { outline: 2px solid var(--primary-light); outline-offset: 1px; }
     .legend { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.6rem; font-size: 0.75rem; color: var(--text-secondary); }
     .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
-    .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .sw { width: 12px; height: 12px; border-radius: calc(3px * var(--radius-scale)); display: inline-block; }
     .sw.done { background: var(--primary-color); }
     .sw.grace { background: var(--primary-color); opacity: 0.5; }
     .sw.missed { background: var(--bg-hover); }

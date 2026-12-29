@@ -45,6 +45,47 @@
     </div>
   </section>
 
+  <!-- UI style section (shape/effects; combines with any theme) -->
+  <section class="settings-section">
+    <div class="section-header">
+      <div class="section-title">
+        <i class="pi pi-objects-column"></i>
+        <h2>{{ 'settings.style.title' | translate }}</h2>
+      </div>
+    </div>
+    <p class="section-description">{{ 'settings.style.description' | translate }}</p>
+
+    <div class="styles-grid" role="radiogroup" [attr.aria-label]="'settings.style.title' | translate">
+      @for (style of uiStyles; track style.id) {
+        <button
+          type="button"
+          role="radio"
+          class="style-card"
+          [class.active]="currentStyle() === style.id"
+          [attr.aria-checked]="currentStyle() === style.id"
+          (click)="selectStyle(style.id)"
+        >
+          <!-- Mini preview drawn with CSS: same layout, different shape/effects -->
+          <span class="style-preview" [attr.data-preview]="style.id" aria-hidden="true">
+            <span class="pv-bar"></span>
+            <span class="pv-card">
+              <span class="pv-line"></span>
+              <span class="pv-line short"></span>
+              <span class="pv-btn"></span>
+            </span>
+          </span>
+          <span class="style-info">
+            <span class="style-name">{{ 'settings.style.' + style.id + '.name' | translate }}</span>
+            <span class="style-desc">{{ 'settings.style.' + style.id + '.desc' | translate }}</span>
+          </span>
+          @if (currentStyle() === style.id) {
+            <span class="lang-active-badge"><i class="pi pi-check"></i> {{ 'settings.active' | translate }}</span>
+          }
+        </button>
+      }
+    </div>
+  </section>
+
   <!-- Theme selector section -->
   <section class="settings-section">
     <div class="section-header">

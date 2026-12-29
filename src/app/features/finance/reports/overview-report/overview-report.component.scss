@@ -18,7 +18,7 @@
 
 .summary-card {
   background: var(--surface-card);
-  border-radius: 12px;
+  border-radius: var(--border-radius);
   padding: 1.25rem;
   display: flex;
   align-items: flex-start;
@@ -34,7 +34,7 @@
   .card-icon {
     width: 48px;
     height: 48px;
-    border-radius: 12px;
+    border-radius: var(--border-radius);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -147,7 +147,7 @@
     .category-icon {
       width: 32px;
       height: 32px;
-      border-radius: 8px;
+      border-radius: var(--border-radius-sm);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -214,7 +214,7 @@
 .category-badge {
   display: inline-block;
   padding: 0.25rem 0.75rem;
-  border-radius: 20px;
+  border-radius: var(--border-radius-xl);
   font-size: 0.8rem;
   font-weight: 500;
 }

@@ -38,7 +38,7 @@ import { HabitService } from '../services/habit.service';
     .add { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
     .add input { flex: 1; min-width: 0; }
     ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
-    li { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.75rem; border-radius: 10px; background: var(--bg-hover); }
+    li { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.75rem; border-radius: calc(10px * var(--radius-scale)); background: var(--bg-hover); }
     .text { margin: 0 0 0.25rem; white-space: pre-wrap; color: var(--text-color); font-size: 0.9rem; }
     .muted { color: var(--text-secondary); font-size: 0.75rem; margin: 0; }
     .del { background: none; border: none; color: var(--text-secondary); font-size: 0.75rem; cursor: pointer; align-self: flex-start; }

@@ -91,9 +91,9 @@
 // ── MSI (meses sin intereses) ───────────────────────────────────
 .msi-field {
   padding: 0.875rem 1rem;
-  background: rgba(99, 102, 241, 0.06);
-  border: 1px solid rgba(99, 102, 241, 0.2);
-  border-radius: 10px;
+  background: color-mix(in srgb, var(--primary-color) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary-color) 20%, transparent);
+  border-radius: calc(10px * var(--radius-scale));
   gap: 0.75rem;
 }
 
@@ -130,7 +130,7 @@
   padding: 0.75rem 1rem;
   background: var(--surface-50);
   border: 1px solid var(--surface-border);
-  border-radius: 10px;
+  border-radius: calc(10px * var(--radius-scale));
   font-size: 0.8rem;
   color: var(--text-color-secondary);
   line-height: 1.5;
@@ -144,9 +144,9 @@
   align-items: flex-start;
   gap: 0.6rem;
   padding: 0.875rem 1rem;
-  background: rgba(99, 102, 241, 0.06);
-  border: 1px solid rgba(99, 102, 241, 0.2);
-  border-radius: 10px;
+  background: color-mix(in srgb, var(--primary-color) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary-color) 20%, transparent);
+  border-radius: calc(10px * var(--radius-scale));
 }
 
 .msi-info-title {

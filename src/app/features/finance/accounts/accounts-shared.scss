@@ -97,7 +97,7 @@
 .panel {
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 14px;
+  border-radius: calc(14px * var(--radius-scale));
   padding: 1.25rem;
 }
 

@@ -69,7 +69,7 @@
   position: relative;
   background: var(--bg-elevated);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: var(--border-radius-lg);
   padding: 1.5rem;
   display: flex;
   gap: 1rem;
@@ -83,7 +83,7 @@
     left: 0;
     right: 0;
     height: 2px;
-    border-radius: 16px 16px 0 0;
+    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
     opacity: 0;
     transition: opacity 200ms ease;
   }
@@ -99,7 +99,7 @@
   .card-icon {
     width: 52px;
     height: 52px;
-    border-radius: 14px;
+    border-radius: calc(14px * var(--radius-scale));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -141,7 +141,7 @@
     font-size: 0.75rem;
     font-weight: 600;
     padding: 0.2rem 0.5rem;
-    border-radius: 999px;
+    border-radius: var(--border-radius-full);
     width: fit-content;
 
     i { font-size: 0.65rem; }
@@ -203,7 +203,7 @@
 .cashflow-card {
   background: var(--bg-elevated);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: var(--border-radius-lg);
   padding: 1.5rem;
 
   .cashflow-header {
@@ -222,7 +222,7 @@
       .title-icon {
         width: 36px;
         height: 36px;
-        border-radius: 10px;
+        border-radius: calc(10px * var(--radius-scale));
         background: var(--primary-subtle);
         display: flex;
         align-items: center;
@@ -275,7 +275,7 @@
     align-items: center;
     gap: 0.875rem;
     padding: 1rem 1.25rem;
-    border-radius: 12px;
+    border-radius: var(--border-radius);
     background: rgba(255, 255, 255, 0.02);
     border: 1px solid var(--border-color);
     transition: border-color 200ms ease;
@@ -285,7 +285,7 @@
     .cf-icon {
       width: 44px;
       height: 44px;
-      border-radius: 12px;
+      border-radius: var(--border-radius);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -324,7 +324,7 @@
       font-size: 0.75rem;
       font-weight: 600;
       padding: 0.25rem 0.6rem;
-      border-radius: 999px;
+      border-radius: var(--border-radius-full);
 
       i { font-size: 0.65rem; }
 
@@ -339,7 +339,7 @@
       font-size: 0.75rem;
       font-weight: 600;
       padding: 0.25rem 0.6rem;
-      border-radius: 999px;
+      border-radius: var(--border-radius-full);
 
       i { font-size: 0.8rem; }
 
@@ -397,12 +397,12 @@
   font-weight: 600;
   text-decoration: none;
   padding: 0.3rem 0.7rem;
-  border-radius: 999px;
+  border-radius: var(--border-radius-full);
   background: var(--primary-subtle);
   transition: all 150ms ease;
 
   &:hover {
-    background: rgba(99, 102, 241, 0.2);
+    background: color-mix(in srgb, var(--primary-color) 20%, transparent);
     gap: 0.45rem;
   }
 
@@ -413,7 +413,7 @@
 .chart-card {
   background: var(--bg-elevated);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: var(--border-radius-lg);
   padding: 1.5rem;
 
   .chart-container {
@@ -426,7 +426,7 @@
 .transactions-card {
   background: var(--bg-elevated);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: var(--border-radius-lg);
   padding: 1.5rem;
 }
 
@@ -443,7 +443,7 @@
   padding: 0.875rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
   transition: background 150ms ease;
-  border-radius: 8px;
+  border-radius: var(--border-radius-sm);
   margin: 0 -0.5rem;
   padding-left: 0.5rem;
   padding-right: 0.5rem;
@@ -456,7 +456,7 @@
   .tx-icon {
     width: 38px;
     height: 38px;
-    border-radius: 10px;
+    border-radius: calc(10px * var(--radius-scale));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -497,7 +497,7 @@
 
   .tx-category {
     padding: 0.1rem 0.45rem;
-    border-radius: 4px;
+    border-radius: var(--border-radius-xs);
     font-size: 0.68rem;
     font-weight: 600;
   }
@@ -517,7 +517,7 @@
 .category-card {
   background: var(--bg-elevated);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: var(--border-radius-lg);
   padding: 1.5rem;
 }
 
@@ -544,7 +544,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.5rem 0.5rem;
-  border-radius: 8px;
+  border-radius: var(--border-radius-sm);
   transition: background 150ms ease;
 
   &:hover { background: var(--bg-hover); }
@@ -552,7 +552,7 @@
   .legend-dot {
     width: 8px;
     height: 8px;
-    border-radius: 2px;
+    border-radius: calc(2px * var(--radius-scale));
     flex-shrink: 0;
   }
 
@@ -574,7 +574,7 @@
 .cards-section {
   background: var(--bg-elevated);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: var(--border-radius-lg);
   padding: 1.5rem;
 }
 
@@ -587,7 +587,7 @@
 .credit-card-item {
   background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
+  border-radius: calc(14px * var(--radius-scale));
   padding: 1.125rem 1.25rem;
   color: white;
   transition: transform 200ms ease, box-shadow 200ms ease;
@@ -630,7 +630,7 @@
 .upcoming-card {
   background: var(--bg-elevated);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: var(--border-radius-lg);
   padding: 1.5rem;
 }
 
@@ -645,7 +645,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 0.75rem 0.5rem;
-  border-radius: 8px;
+  border-radius: var(--border-radius-sm);
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
   transition: background 150ms ease;
 
@@ -686,7 +686,7 @@
 .budget-widget {
   background: var(--bg-elevated);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: var(--border-radius-lg);
   padding: 1.25rem 1.5rem;
   display: flex;
   flex-direction: column;
@@ -727,14 +727,14 @@
 .bw-track {
   height: 8px;
   background: var(--bg-secondary);
-  border-radius: 999px;
+  border-radius: var(--border-radius-full);
   overflow: hidden;
 }
 
 .bw-fill {
   height: 100%;
   background: var(--gradient-primary);
-  border-radius: 999px;
+  border-radius: var(--border-radius-full);
   transition: width 0.5s cubic-bezier(0.34,1.56,0.64,1);
 }
 
@@ -773,7 +773,7 @@
 .bw-budget-icon {
   width: 28px;
   height: 28px;
-  border-radius: 7px;
+  border-radius: calc(7px * var(--radius-scale));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -802,13 +802,13 @@
 .bw-mini-track {
   height: 5px;
   background: var(--bg-secondary);
-  border-radius: 999px;
+  border-radius: var(--border-radius-full);
   overflow: hidden;
 }
 
 .bw-mini-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--border-radius-full);
   transition: width 0.5s ease;
 }
 
@@ -826,7 +826,7 @@
 .quick-actions {
   background: var(--bg-elevated);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: var(--border-radius-lg);
   padding: 1.5rem;
 
   h3 {
@@ -850,7 +850,7 @@
     padding: 1rem 0.75rem;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border-color);
-    border-radius: 12px;
+    border-radius: var(--border-radius);
     cursor: pointer;
     transition: all 200ms ease;
     color: var(--text-secondary);
@@ -859,10 +859,10 @@
 
     &:hover {
       background: var(--primary-subtle);
-      border-color: rgba(99, 102, 241, 0.3);
+      border-color: color-mix(in srgb, var(--primary-color) 30%, transparent);
       color: var(--primary-light);
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.15);
+      box-shadow: 0 6px 20px color-mix(in srgb, var(--primary-color) calc(15% * var(--glow-strength)), transparent);
     }
 
     i { font-size: 1.2rem; }
@@ -959,6 +959,6 @@
 // ── PrimeNG overrides ─────────────────────────────────────────
 :host ::ng-deep {
   .p-button.p-button-rounded {
-    border-radius: 50px !important;
+    border-radius: calc(50px * var(--radius-scale)) !important;
   }
 }

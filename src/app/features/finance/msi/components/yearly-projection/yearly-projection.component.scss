@@ -105,16 +105,16 @@
 }
 
 .table-row.total-row {
-  background: var(--primary-subtle, rgba(99, 102, 241, 0.08));
+  background: var(--primary-subtle, color-mix(in srgb, var(--primary-color) 8%, transparent));
   font-weight: 600;
 
   &:hover {
-    background: var(--primary-subtle, rgba(99, 102, 241, 0.08));
+    background: var(--primary-subtle, color-mix(in srgb, var(--primary-color) 8%, transparent));
   }
 
   .card-column {
     background: transparent;
-    border-right-color: rgba(99, 102, 241, 0.25);
+    border-right-color: color-mix(in srgb, var(--primary-color) 25%, transparent);
   }
 
   .card-name {
@@ -232,7 +232,7 @@
   bottom: 0;
   left: 8%;
   right: 8%;
-  border-radius: 4px 4px 0 0;
+  border-radius: var(--border-radius-xs) var(--border-radius-xs) 0 0;
   opacity: 0.4;
   transition: height 0.3s ease-out;
   min-height: 4px;
@@ -275,7 +275,7 @@
 .legend-bar {
   width: 20px;
   height: 12px;
-  border-radius: 3px;
+  border-radius: calc(3px * var(--radius-scale));
 
   &.high {
     background: var(--red-400);

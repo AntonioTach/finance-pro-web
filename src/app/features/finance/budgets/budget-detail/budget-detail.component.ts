@@ -211,7 +211,7 @@ import { LoadingSpinnerComponent } from '@shared/components/loading-spinner/load
     }
     .metric {
       background: var(--bg-secondary); border: 1px solid var(--border-color);
-      border-radius: 12px; padding: 1rem 1.25rem;
+      border-radius: var(--border-radius); padding: 1rem 1.25rem;
       display: flex; flex-direction: column; gap: 0.35rem;
     }
     .metric-label { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
@@ -224,7 +224,7 @@ import { LoadingSpinnerComponent } from '@shared/components/loading-spinner/load
       gap: 1.5rem;
       background: var(--bg-secondary);
       border: 1px solid var(--border-color);
-      border-radius: 12px;
+      border-radius: var(--border-radius);
       padding: 1.25rem;
     }
 
@@ -290,7 +290,7 @@ import { LoadingSpinnerComponent } from '@shared/components/loading-spinner/load
     /* ── Projection card ── */
     .projection-card {
       background: var(--bg-secondary); border: 1px solid var(--border-color);
-      border-radius: 12px; padding: 1rem 1.25rem;
+      border-radius: var(--border-radius); padding: 1rem 1.25rem;
       display: flex; flex-direction: column; gap: 0.75rem;
     }
     .proj-row { display: flex; justify-content: space-between; align-items: center; }
@@ -331,7 +331,7 @@ import { LoadingSpinnerComponent } from '@shared/components/loading-spinner/load
     .hist-head { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
     .hist-period { font-weight: 600; color: var(--text-color); }
     .hist-exceeded { background: rgba(239,68,68,0.04); }
-    .hist-badge { padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; text-align: center; }
+    .hist-badge { padding: 0.15rem 0.5rem; border-radius: var(--border-radius-full); font-size: 0.7rem; font-weight: 700; text-align: center; }
     .badge-ok     { background: rgba(34,197,94,0.12); color: var(--success-color, #22c55e); }
     .badge-danger { background: rgba(239,68,68,0.12); color: var(--danger-color, #ef4444); }
 

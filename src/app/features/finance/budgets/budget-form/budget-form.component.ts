@@ -196,9 +196,9 @@ import { CategorySelectComponent } from '@finance/shared/components/category-sel
     .suggestion-banner {
       display: flex; align-items: center; gap: 0.5rem;
       padding: 0.6rem 0.875rem;
-      background: rgba(99,102,241,0.08);
-      border: 1px solid rgba(99,102,241,0.2);
-      border-radius: 10px;
+      background: color-mix(in srgb, var(--primary-color) 8%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary-color) 20%, transparent);
+      border-radius: calc(10px * var(--radius-scale));
       font-size: 0.8rem; color: var(--text-secondary);
       flex-wrap: wrap;
     }
@@ -213,12 +213,12 @@ import { CategorySelectComponent } from '@finance/shared/components/category-sel
     .threshold-input { width: 100px !important; }
     .threshold-hints-inline { display: flex; gap: 0.4rem; flex-wrap: wrap; }
     .threshold-btn {
-      padding: 0.25rem 0.6rem; border-radius: 6px; border: 1px solid var(--border-color);
+      padding: 0.25rem 0.6rem; border-radius: calc(6px * var(--radius-scale)); border: 1px solid var(--border-color);
       background: var(--bg-secondary); cursor: pointer; font-size: 0.75rem; font-weight: 600;
       color: var(--text-muted); transition: all 0.15s;
     }
     .threshold-btn:hover { border-color: var(--primary-color); color: var(--primary-color); }
-    .threshold-btn.active { background: var(--primary-subtle, rgba(99,102,241,0.1)); border-color: var(--primary-color); color: var(--primary-color); }
+    .threshold-btn.active { background: var(--primary-subtle, color-mix(in srgb, var(--primary-color) 10%, transparent)); border-color: var(--primary-color); color: var(--primary-color); }
 
     .toggles-row { display: flex; flex-direction: column; gap: 0.75rem; }
     .toggle-item { display: flex; align-items: center; gap: 0.75rem; }

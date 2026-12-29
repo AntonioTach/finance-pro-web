@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ThemeService, Theme, ThemeId } from '@core/services/theme.service';
+import { ThemeService, Theme, ThemeId, UiStyleId } from '@core/services/theme.service';
 import { TranslationService, Lang } from '@core/services/translation.service';
 import { AuthService } from '@core/services/auth.service';
 import { ApiService } from '@core/services/api.service';
@@ -26,6 +26,8 @@ export class SettingsComponent {
 
   readonly themes       = this.themeService.themes;
   readonly currentTheme = this.themeService.currentTheme;
+  readonly uiStyles     = this.themeService.styles;
+  readonly currentStyle = this.themeService.currentStyle;
   readonly languages: { code: Lang; labelKey: string }[] = [
     { code: 'es', labelKey: 'settings.lang.es' },
     { code: 'en', labelKey: 'settings.lang.en' },
@@ -43,6 +45,26 @@ export class SettingsComponent {
           severity: 'success',
           summary: this.ts.t('settings.theme.applied'),
           detail: `"${this.ts.t('settings.theme.' + id + '.name')}"`,
+          life: 2500,
+        });
+      },
+      error: () => {
+        this.messageService.add({ severity: 'error', summary: 'Error', detail: this.ts.t('budgets.error.save'), life: 3000 });
+      },
+    });
+  }
+
+  selectStyle(id: UiStyleId): void {
+    if (this.currentStyle() === id) return;
+    // Apply immediately (optimistic), then persist in the user profile
+    this.themeService.setStyle(id);
+    this.apiService.patch<User>('/users/profile', { uiStyle: id }).subscribe({
+      next: (user) => {
+        this.authService.updateCurrentUser(user);
+        this.messageService.add({
+          severity: 'success',
+          summary: this.ts.t('settings.style.applied'),
+          detail: `"${this.ts.t('settings.style.' + id + '.name')}"`,
           life: 2500,
         });
       },

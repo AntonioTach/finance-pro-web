@@ -20,7 +20,7 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
   `,
   styles: [`
     .tip {
-      border-radius: 14px;
+      border-radius: calc(14px * var(--radius-scale));
       padding: 1.1rem 1.25rem;
       background: var(--gradient-primary);
       color: #fff;

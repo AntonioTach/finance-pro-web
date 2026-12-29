@@ -22,9 +22,9 @@
   .header-icon {
     width: 52px;
     height: 52px;
-    border-radius: 14px;
+    border-radius: calc(14px * var(--radius-scale));
     background: var(--primary-subtle);
-    border: 1px solid rgba(99, 102, 241, 0.2);
+    border: 1px solid color-mix(in srgb, var(--primary-color) 20%, transparent);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -55,7 +55,7 @@
 .settings-section {
   background: var(--bg-elevated);
   border: 1px solid var(--border-color);
-  border-radius: 20px;
+  border-radius: var(--border-radius-xl);
   padding: 1.75rem;
 }
 
@@ -93,7 +93,7 @@
   background: var(--bg-hover);
   border: 1px solid var(--border-color);
   padding: 0.25rem 0.75rem;
-  border-radius: 999px;
+  border-radius: var(--border-radius-full);
 }
 
 .section-description {
@@ -126,7 +126,7 @@
   gap: 0;
   background: var(--bg-secondary);
   border: 2px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: var(--border-radius-lg);
   overflow: hidden;
   cursor: pointer;
   transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -167,7 +167,7 @@
 .preview-logo-dot {
   width: 16px;
   height: 16px;
-  border-radius: 4px;
+  border-radius: var(--border-radius-xs);
   margin-bottom: 6px;
   flex-shrink: 0;
 }
@@ -175,7 +175,7 @@
 .preview-nav-item {
   width: 100%;
   height: 14px;
-  border-radius: 4px;
+  border-radius: var(--border-radius-xs);
   display: flex;
   align-items: center;
   padding: 0 3px;
@@ -184,14 +184,14 @@
 .preview-nav-dot {
   width: 8px;
   height: 8px;
-  border-radius: 2px;
+  border-radius: calc(2px * var(--radius-scale));
 }
 
 .preview-nav-dot-muted {
   background: rgba(255, 255, 255, 0.12) !important;
   width: 8px;
   height: 8px;
-  border-radius: 2px;
+  border-radius: calc(2px * var(--radius-scale));
 }
 
 .preview-content {
@@ -205,7 +205,7 @@
 
 .preview-topbar {
   height: 16px;
-  border-radius: 4px;
+  border-radius: var(--border-radius-xs);
   background: rgba(255,255,255,0.04);
   border: 1px solid;
   display: flex;
@@ -216,7 +216,7 @@
 .preview-topbar-dot {
   width: 20px;
   height: 6px;
-  border-radius: 3px;
+  border-radius: calc(3px * var(--radius-scale));
   margin-left: auto;
 }
 
@@ -228,7 +228,7 @@
 }
 
 .preview-card {
-  border-radius: 6px;
+  border-radius: calc(6px * var(--radius-scale));
   border: 1px solid;
   padding: 5px;
   display: flex;
@@ -239,12 +239,12 @@
 .preview-card-dot {
   width: 14px;
   height: 14px;
-  border-radius: 4px;
+  border-radius: var(--border-radius-xs);
 }
 
 .preview-card-line {
   height: 4px;
-  border-radius: 2px;
+  border-radius: calc(2px * var(--radius-scale));
   width: 100%;
 }
 
@@ -254,7 +254,7 @@
 
 .preview-chart {
   flex: 1;
-  border-radius: 6px;
+  border-radius: calc(6px * var(--radius-scale));
   border: 1px solid;
   padding: 5px 6px;
   display: flex;
@@ -271,7 +271,7 @@
 
 .preview-bar {
   flex: 1;
-  border-radius: 2px 2px 0 0;
+  border-radius: calc(2px * var(--radius-scale)) calc(2px * var(--radius-scale)) 0 0;
   min-height: 4px;
 }
 
@@ -305,7 +305,7 @@
   color: var(--primary-light);
   background: var(--primary-subtle);
   padding: 0.15rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--border-radius-full);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 
@@ -358,7 +358,7 @@
   padding: 1rem 1.25rem;
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 14px;
+  border-radius: calc(14px * var(--radius-scale));
   cursor: pointer;
   transition: all 200ms ease;
   font-family: inherit;
@@ -366,14 +366,14 @@
   position: relative;
 
   &:hover {
-    border-color: rgba(99, 102, 241, 0.3);
+    border-color: color-mix(in srgb, var(--primary-color) 30%, transparent);
     background: var(--bg-elevated);
   }
 
   &.active {
-    border-color: rgba(99, 102, 241, 0.5);
-    background: rgba(99, 102, 241, 0.06);
-    box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.2);
+    border-color: color-mix(in srgb, var(--primary-color) 50%, transparent);
+    background: color-mix(in srgb, var(--primary-color) 6%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary-color) calc(20% * var(--glow-strength)), transparent);
   }
 }
 
@@ -414,7 +414,7 @@
   color: var(--primary-light);
   background: var(--primary-subtle);
   padding: 0.15rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--border-radius-full);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 
@@ -429,14 +429,14 @@
   padding: 1.25rem;
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 14px;
+  border-radius: calc(14px * var(--radius-scale));
   margin-top: 1.25rem;
 }
 
 .about-logo {
   width: 52px;
   height: 52px;
-  border-radius: 14px;
+  border-radius: calc(14px * var(--radius-scale));
   background: var(--gradient-primary);
   display: flex;
   align-items: center;
@@ -475,7 +475,90 @@
   background: var(--bg-hover);
   border: 1px solid var(--border-color);
   padding: 0.15rem 0.5rem;
-  border-radius: 999px;
+  border-radius: var(--border-radius-full);
   text-transform: uppercase;
   letter-spacing: 0.04em;
+}
+
+// ── UI style cards ────────────────────────────────────────────
+.styles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.style-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0.85rem;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  background: var(--bg-elevated);
+  color: var(--text-color);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 200ms ease, transform 200ms ease;
+
+  &:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+
+  &.active { border-color: var(--primary-color); }
+
+  &:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+}
+
+.style-info { display: flex; flex-direction: column; gap: 0.2rem; }
+.style-name { font-weight: 700; font-size: 0.95rem; }
+.style-desc { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4; }
+
+// The previews use fixed values on purpose: each one shows ITS style,
+// whatever style is active right now. Colors still follow the theme.
+.style-preview {
+  display: flex;
+  gap: 8px;
+  height: 92px;
+  padding: 10px;
+  background: var(--bg-color);
+  overflow: hidden;
+
+  .pv-bar { width: 22%; }
+  .pv-card { flex: 1; display: flex; flex-direction: column; gap: 7px; padding: 10px; }
+  .pv-line { height: 7px; width: 80%; background: var(--text-muted); opacity: 0.45; }
+  .pv-line.short { width: 50%; }
+  .pv-btn { margin-top: auto; height: 16px; width: 46%; }
+
+  &[data-preview='luminoso'] {
+    border-radius: 12px;
+    .pv-bar { border-radius: 8px; background: var(--bg-secondary); box-shadow: inset 0 0 18px color-mix(in srgb, var(--primary-color) 18%, transparent); }
+    .pv-card { border-radius: 10px; background: var(--bg-elevated); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); }
+    .pv-line { border-radius: 99px; }
+    .pv-btn {
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color, var(--primary-light)));
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--primary-color) 45%, transparent);
+    }
+  }
+
+  &[data-preview='minimal'] {
+    border-radius: 4px;
+    .pv-bar { border-radius: 2px; background: var(--bg-secondary); border: 1px solid var(--border-color); }
+    .pv-card { border-radius: 3px; background: var(--bg-elevated); border: 1px solid var(--border-color); }
+    .pv-line { border-radius: 1px; }
+    .pv-btn { border-radius: 3px; background: var(--primary-color); }
+  }
+}
+
+.style-preview[data-preview='sereno'] {
+  border-radius: 18px;
+  background: linear-gradient(160deg, var(--bg-color), color-mix(in srgb, var(--primary-color) 6%, var(--bg-color)));
+  .pv-bar { border-radius: 14px; background: var(--bg-elevated); box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--primary-color) 22%, transparent); }
+  .pv-card { border-radius: 16px; background: var(--bg-elevated); box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--primary-color) 28%, transparent); }
+  .pv-line { border-radius: 99px; }
+  .pv-btn {
+    border-radius: 99px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+    box-shadow: 0 6px 14px -4px color-mix(in srgb, var(--primary-color) 55%, transparent);
+  }
 }

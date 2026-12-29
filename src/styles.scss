@@ -57,7 +57,6 @@ body {
   --primary-color:            var(--primary-color);
   --primary-contrast-color:   #ffffff;
   --primary-400:              var(--primary-light);
-  --border-radius:            var(--border-radius);
   --red-500:                  var(--danger-color);
   --red-50:                   var(--danger-bg);
   --red-600:                  #e11d48;
@@ -72,7 +71,7 @@ body {
     background: var(--bg-elevated) !important;
     border: 1px solid var(--border-color) !important;
     color: var(--text-color) !important;
-    backdrop-filter: blur(20px);
+    backdrop-filter: blur(var(--glass-blur));
     box-shadow: var(--shadow-lg) !important;
 
     .p-toast-message-icon,
@@ -193,7 +192,7 @@ body {
     .p-paginator-next,
     .p-paginator-last {
       color: var(--text-secondary) !important;
-      border-radius: 8px !important;
+      border-radius: var(--border-radius-sm) !important;
     }
     .p-paginator-element:hover,
     .p-paginator-page:hover {
@@ -226,11 +225,11 @@ p-table,
 // Force consistent border-radius via PrimeNG's own CSS variable
 // so @layer dark-mode tokens cannot override it
 :root, .dark-mode {
-  --p-button-border-radius: 10px;
+  --p-button-border-radius: calc(10px * var(--radius-scale));
 }
 
 .p-button {
-  border-radius: 10px !important;
+  border-radius: calc(10px * var(--radius-scale)) !important;
   font-weight: var(--font-weight-semibold) !important;
   font-family: var(--font-family) !important;
   letter-spacing: 0.01em !important;
@@ -414,3 +413,67 @@ p-table,
 .badge-danger  { @include badge(var(--danger-color),  var(--danger-bg));  }
 .badge-warning { @include badge(var(--warning-color), var(--warning-bg)); }
 .badge-info    { @include badge(var(--info-color),    var(--info-bg));    }
+
+// ── UI style: Minimal ─────────────────────────────────────────
+// Most of the style lives in variables set by ThemeService (radius scale,
+// glow strength, solid gradients, soft shadows). These rules cover what
+// isn't a variable: decorative layers and emphasis that Minimal drops.
+[data-style='minimal'] {
+  // Sidebar halo behind the logo
+  .sidebar::before { display: none; }
+
+  // PrimeNG raised/glowing buttons → flat
+  .p-button:not(.p-button-text):not(.p-button-link) { box-shadow: none !important; }
+
+  // Cards and panels: hairline borders instead of depth
+  .p-card,
+  .p-dialog,
+  .p-toast .p-toast-message { box-shadow: var(--shadow-md) !important; }
+}
+
+// ── UI style: Sereno (Soft UI) ────────────────────────────────
+// Corners, tinted soft shadows and faint borders come from variables
+// (ThemeService). These rules make surfaces float, fields soft-filled and
+// primary buttons pill-shaped.
+[data-style='sereno'] {
+  .p-card,
+  .p-dialog,
+  .p-toast .p-toast-message,
+  .p-select-overlay,
+  .p-datepicker-panel {
+    border-color: transparent !important;
+    box-shadow: var(--shadow-lg) !important;
+  }
+
+  // Soft-filled fields: no hard outline until focus
+  .p-inputtext,
+  .p-select,
+  .p-inputnumber-input,
+  .p-textarea {
+    background: var(--soft-fill) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+
+    &:hover { border-color: var(--border-hover) !important; }
+
+    &:focus,
+    &.p-focus {
+      border-color: var(--primary-color) !important;
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary-color) 14%, transparent) !important;
+    }
+  }
+
+  // Primary actions: pill buttons with a soft halo of their own color
+  .p-button:not(.p-button-text):not(.p-button-link):not(.p-button-icon-only) {
+    border-radius: var(--border-radius-full) !important;
+    padding-inline: 1.25rem !important;
+  }
+
+  .p-button:not(.p-button-text):not(.p-button-link):not(.p-button-outlined):not(.p-button-secondary) {
+    box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--primary-color) 55%, transparent) !important;
+
+    &:hover:not(:disabled) {
+      box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--primary-color) 65%, transparent) !important;
+    }
+  }
+}

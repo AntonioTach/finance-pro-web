@@ -257,7 +257,7 @@ import { CategoryIconComponent } from '@finance/shared/components/category-icon/
       gap: 0;
       background: var(--bg-elevated);
       border: 1px solid var(--border-color);
-      border-radius: 16px;
+      border-radius: var(--border-radius-lg);
       padding: 1.25rem 1.5rem;
       margin-bottom: 1.75rem;
       flex-wrap: wrap;
@@ -270,8 +270,8 @@ import { CategoryIconComponent } from '@finance/shared/components/category-icon/
     .summary-divider { width: 1px; height: 40px; background: var(--border-color); flex-shrink: 0; }
 
     .global-progress-wrap { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.25rem; }
-    .global-progress-track { flex: 1; height: 8px; background: var(--bg-secondary); border-radius: 999px; overflow: hidden; }
-    .global-progress-fill { height: 100%; background: var(--gradient-primary); border-radius: 999px; transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1); }
+    .global-progress-track { flex: 1; height: 8px; background: var(--bg-secondary); border-radius: var(--border-radius-full); overflow: hidden; }
+    .global-progress-fill { height: 100%; background: var(--gradient-primary); border-radius: var(--border-radius-full); transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1); }
     .global-pct { font-size: 0.9rem; font-weight: 700; color: var(--text-color); min-width: 42px; text-align: right; }
 
     .alert-badge-wrap {
@@ -283,7 +283,7 @@ import { CategoryIconComponent } from '@finance/shared/components/category-icon/
     .alert-count {
       position: absolute; top: 2px; right: 2px;
       background: var(--danger-color, #ef4444);
-      color: #fff; border-radius: 999px;
+      color: #fff; border-radius: var(--border-radius-full);
       font-size: 0.65rem; font-weight: 700;
       min-width: 16px; height: 16px;
       display: flex; align-items: center; justify-content: center;
@@ -300,7 +300,7 @@ import { CategoryIconComponent } from '@finance/shared/components/category-icon/
     .budget-card {
       background: var(--bg-elevated);
       border: 1px solid var(--border-color);
-      border-radius: 16px;
+      border-radius: var(--border-radius-lg);
       padding: 1.25rem;
       cursor: pointer;
       transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
@@ -312,7 +312,7 @@ import { CategoryIconComponent } from '@finance/shared/components/category-icon/
 
     .card-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
     .card-icon {
-      width: 42px; height: 42px; border-radius: 12px;
+      width: 42px; height: 42px; border-radius: var(--border-radius);
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .card-icon i { font-size: 1.1rem; }
@@ -321,7 +321,7 @@ import { CategoryIconComponent } from '@finance/shared/components/category-icon/
     .card-period { display: block; font-size: 0.75rem; color: var(--text-muted); margin-top: 0.1rem; }
 
     .card-status-chip {
-      padding: 0.2rem 0.6rem; border-radius: 999px;
+      padding: 0.2rem 0.6rem; border-radius: var(--border-radius-full);
       font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
       flex-shrink: 0;
     }
@@ -334,8 +334,8 @@ import { CategoryIconComponent } from '@finance/shared/components/category-icon/
     .card-sep   { color: var(--text-muted); font-size: 0.9rem; }
     .card-amount { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }
 
-    .progress-track { height: 8px; background: var(--bg-secondary); border-radius: 999px; overflow: hidden; margin-bottom: 0.75rem; }
-    .progress-fill { height: 100%; background: var(--gradient-primary); border-radius: 999px; transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1); }
+    .progress-track { height: 8px; background: var(--bg-secondary); border-radius: var(--border-radius-full); overflow: hidden; margin-bottom: 0.75rem; }
+    .progress-fill { height: 100%; background: var(--gradient-primary); border-radius: var(--border-radius-full); transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1); }
     .fill-warning { background: linear-gradient(90deg, #f59e0b, #f97316) !important; }
     .fill-danger  { background: linear-gradient(90deg, #ef4444, #dc2626) !important; }
 
@@ -350,7 +350,7 @@ import { CategoryIconComponent } from '@finance/shared/components/category-icon/
     }
     .action-btn {
       display: flex; align-items: center; justify-content: center;
-      width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border-color);
+      width: 30px; height: 30px; border-radius: var(--border-radius-sm); border: 1px solid var(--border-color);
       background: transparent; cursor: pointer; color: var(--text-muted);
       transition: background 0.15s, color 0.15s;
     }
@@ -364,7 +364,7 @@ import { CategoryIconComponent } from '@finance/shared/components/category-icon/
     }
     .empty-icon {
       width: 72px; height: 72px; border-radius: 50%;
-      background: var(--primary-subtle, rgba(99,102,241,0.1));
+      background: var(--primary-subtle, color-mix(in srgb, var(--primary-color) 10%, transparent));
       display: flex; align-items: center; justify-content: center; margin-bottom: 0.5rem;
     }
     .empty-icon i { font-size: 1.75rem; color: var(--primary-color); }
@@ -375,7 +375,7 @@ import { CategoryIconComponent } from '@finance/shared/components/category-icon/
     .alerts-panel {
       background: var(--bg-elevated);
       border: 1px solid var(--border-color);
-      border-radius: 16px;
+      border-radius: var(--border-radius-lg);
       padding: 1.25rem;
       margin-bottom: 1.75rem;
       display: flex;
@@ -393,17 +393,17 @@ import { CategoryIconComponent } from '@finance/shared/components/category-icon/
     .mark-all-btn { background: none; border: none; cursor: pointer; font-size: 0.78rem; font-weight: 600; color: var(--primary-color); padding: 0; }
     .alerts-empty { margin: 0; font-size: 0.85rem; color: var(--text-muted); text-align: center; padding: 0.5rem 0; }
 
-    .alert-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-radius: 10px; font-size: 0.83rem; color: var(--text-secondary); }
+    .alert-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-radius: calc(10px * var(--radius-scale)); font-size: 0.83rem; color: var(--text-secondary); }
     .alert-row--warning { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.2); }
     .alert-row--warning i { color: var(--warning-color, #f59e0b); }
     .alert-row--danger  { background: rgba(239,68,68,0.08);  border: 1px solid rgba(239,68,68,0.2); }
     .alert-row--danger  i { color: var(--danger-color, #ef4444); }
     .alert-row--success { background: rgba(34,197,94,0.08);  border: 1px solid rgba(34,197,94,0.2); }
     .alert-row--success i { color: var(--success-color, #22c55e); }
-    .alert-row--info    { background: rgba(99,102,241,0.08); border: 1px solid rgba(99,102,241,0.2); }
+    .alert-row--info    { background: color-mix(in srgb, var(--primary-color) 8%, transparent); border: 1px solid color-mix(in srgb, var(--primary-color) 20%, transparent); }
     .alert-row--info    i { color: var(--primary-color); }
     .alert-msg { flex: 1; line-height: 1.4; }
-    .alert-dismiss { background: none; border: none; cursor: pointer; color: var(--text-muted); padding: 0.25rem; border-radius: 6px; display: flex; align-items: center; font-size: 0.75rem; flex-shrink: 0; transition: color 0.15s; }
+    .alert-dismiss { background: none; border: none; cursor: pointer; color: var(--text-muted); padding: 0.25rem; border-radius: calc(6px * var(--radius-scale)); display: flex; align-items: center; font-size: 0.75rem; flex-shrink: 0; transition: color 0.15s; }
     .alert-dismiss:hover { color: var(--text-color); }
 
     /* ── Utilities ───────────────────────────────── */

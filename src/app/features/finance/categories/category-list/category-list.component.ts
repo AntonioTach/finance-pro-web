@@ -270,7 +270,7 @@ interface CategoryGroup {
     .income-dot { background: var(--green-400, #4ade80); }
     .tab-badge {
       background: var(--surface-200, rgba(0,0,0,.08));
-      border-radius: 10px;
+      border-radius: calc(10px * var(--radius-scale));
       padding: 0 7px;
       font-size: 0.75rem;
       font-weight: 600;
@@ -294,7 +294,7 @@ interface CategoryGroup {
       font-size: 0.75rem;
       color: var(--text-color-secondary);
       background: var(--surface-100, rgba(0,0,0,.05));
-      border-radius: 10px;
+      border-radius: calc(10px * var(--radius-scale));
       padding: 1px 8px;
     }
 
@@ -369,7 +369,7 @@ interface CategoryGroup {
       color: var(--text-color-secondary);
       width: 28px;
       height: 28px;
-      border-radius: 6px;
+      border-radius: calc(6px * var(--radius-scale));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -394,7 +394,7 @@ interface CategoryGroup {
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .icon-input { font-size: 1.25rem; text-align: center; }
     .color-field { display: flex; align-items: center; gap: 0.75rem; }
-    .color-preview { width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--surface-border); }
+    .color-preview { width: 32px; height: 32px; border-radius: calc(6px * var(--radius-scale)); border: 1px solid var(--surface-border); }
     .w-full { width: 100%; }
   `],
 })

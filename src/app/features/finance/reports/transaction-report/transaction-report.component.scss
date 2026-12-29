@@ -67,7 +67,7 @@
 
 .summary-item {
   background: var(--surface-card);
-  border-radius: 10px;
+  border-radius: calc(10px * var(--radius-scale));
   padding: 1rem 1.25rem;
   display: flex;
   flex-direction: column;
@@ -121,7 +121,7 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.25rem 0.65rem;
-  border-radius: 20px;
+  border-radius: var(--border-radius-xl);
   font-size: 0.8rem;
   font-weight: 500;
 

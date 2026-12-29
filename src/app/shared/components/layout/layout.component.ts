@@ -129,7 +129,7 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
       justify-content: center;
       width: 36px;
       height: 36px;
-      border-radius: 8px;
+      border-radius: var(--border-radius-sm);
       background: transparent;
       border: 1px solid transparent;
       cursor: pointer;
@@ -161,7 +161,7 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
     .icon-btn {
       width: 36px;
       height: 36px;
-      border-radius: 10px;
+      border-radius: calc(10px * var(--radius-scale));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -178,7 +178,7 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
     }
 
     .icon-btn.active {
-      background: rgba(99, 102, 241, 0.12);
+      background: color-mix(in srgb, var(--primary-color) 12%, transparent);
       color: var(--primary-light);
     }
 
@@ -209,7 +209,7 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
       padding: 0.375rem;
       background: var(--bg-secondary);
       border: 1px solid var(--border-color);
-      border-radius: 12px;
+      border-radius: var(--border-radius);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
       display: flex;
       flex-direction: column;
@@ -222,7 +222,7 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
       align-items: center;
       gap: 0.625rem;
       padding: 0.55rem 0.75rem;
-      border-radius: 8px;
+      border-radius: var(--border-radius-sm);
       border: none;
       background: transparent;
       color: var(--text-color);
@@ -253,7 +253,7 @@ import { TranslatePipe } from '../../pipes/translate.pipe';
       align-items: center;
       gap: 0.625rem;
       padding: 0.375rem 0.75rem 0.375rem 0.375rem;
-      border-radius: 999px;
+      border-radius: var(--border-radius-full);
       border: 1px solid var(--border-color);
       background: rgba(255, 255, 255, 0.03);
       cursor: pointer;

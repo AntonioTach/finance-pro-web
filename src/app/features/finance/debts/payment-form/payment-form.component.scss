@@ -6,9 +6,9 @@
 
 /* Summary */
 .debt-summary {
-  background: var(--bg-hover, rgba(99, 102, 241, 0.05));
+  background: var(--bg-hover, color-mix(in srgb, var(--primary-color) 5%, transparent));
   border: 1px solid var(--surface-border);
-  border-radius: 10px;
+  border-radius: calc(10px * var(--radius-scale));
   padding: 0.875rem 1rem;
   display: flex;
   flex-direction: column;
@@ -41,8 +41,8 @@
   justify-content: space-between;
   gap: 1rem;
   background: var(--primary-subtle);
-  border: 1px solid rgba(99, 102, 241, 0.25);
-  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--primary-color) 25%, transparent);
+  border-radius: calc(10px * var(--radius-scale));
   padding: 0.75rem 1rem;
 }
 

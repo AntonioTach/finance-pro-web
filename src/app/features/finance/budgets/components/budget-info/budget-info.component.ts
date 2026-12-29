@@ -83,9 +83,9 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
   `,
   styles: [`
     .info-card {
-      background: linear-gradient(135deg, rgba(99,102,241,0.06) 0%, rgba(139,92,246,0.04) 100%);
-      border: 1px solid rgba(99,102,241,0.2);
-      border-radius: 16px;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary-color) 6%, transparent) 0%, rgba(139,92,246,0.04) 100%);
+      border: 1px solid color-mix(in srgb, var(--primary-color) 20%, transparent);
+      border-radius: var(--border-radius-lg);
       overflow: hidden;
     }
 
@@ -105,19 +105,19 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
     }
 
     .info-header:hover {
-      background: rgba(99,102,241,0.04);
+      background: color-mix(in srgb, var(--primary-color) 4%, transparent);
     }
 
     .info-icon-wrap {
       width: 36px;
       height: 36px;
-      border-radius: 9px;
+      border-radius: calc(9px * var(--radius-scale));
       background: var(--gradient-primary);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(99,102,241,0.3);
+      box-shadow: 0 4px 10px color-mix(in srgb, var(--primary-color) calc(30% * var(--glow-strength)), transparent);
     }
 
     .info-icon-wrap i {
@@ -195,9 +195,9 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
       align-items: center;
       gap: 0.4rem;
       padding: 0.3rem 0.75rem;
-      background: rgba(99,102,241,0.1);
-      border: 1px solid rgba(99,102,241,0.18);
-      border-radius: 999px;
+      background: color-mix(in srgb, var(--primary-color) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary-color) 18%, transparent);
+      border-radius: var(--border-radius-full);
       font-size: 0.75rem;
       font-weight: 600;
       color: var(--primary-light, #818cf8);
@@ -207,7 +207,7 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
 
     /* ── Steps ── */
     .info-steps {
-      border-top: 1px solid rgba(99,102,241,0.12);
+      border-top: 1px solid color-mix(in srgb, var(--primary-color) 12%, transparent);
       padding-top: 0.875rem;
     }
 

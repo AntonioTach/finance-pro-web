@@ -48,7 +48,7 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
       padding: 1rem 1.1rem;
       background: var(--bg-secondary);
       border: 1px solid var(--border-color);
-      border-radius: 14px;
+      border-radius: calc(14px * var(--radius-scale));
     }
     .check {
       width: 40px;
@@ -72,7 +72,7 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
     .name { font-weight: 600; color: var(--text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .cat, .min { font-size: 0.78rem; color: var(--text-secondary); }
     .min { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .bar { height: 6px; border-radius: 99px; background: var(--bg-hover); overflow: hidden; margin-top: 0.35rem; }
+    .bar { height: 6px; border-radius: calc(99px * var(--radius-scale)); background: var(--bg-hover); overflow: hidden; margin-top: 0.35rem; }
     .fill { height: 100%; background: var(--gradient-primary); transition: width 300ms ease; }
     .stats { display: flex; flex-direction: column; align-items: flex-end; font-size: 0.85rem; color: var(--text-secondary); }
     .stats strong { color: var(--text-color); font-size: 0.95rem; }

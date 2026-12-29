@@ -54,7 +54,7 @@ const TIP_COUNT = 12;
       justify-content: center;
       width: 32px;
       height: 32px;
-      border-radius: 8px;
+      border-radius: var(--border-radius-sm);
       background: rgba(245, 158, 11, 0.1);
       border: 1px solid rgba(245, 158, 11, 0.2);
       cursor: default;
@@ -75,7 +75,7 @@ const TIP_COUNT = 12;
     .tip-card {
       background: rgba(245, 158, 11, 0.06);
       border: 1px solid rgba(245, 158, 11, 0.18);
-      border-radius: 12px;
+      border-radius: var(--border-radius);
       padding: 0.875rem;
       display: flex;
       flex-direction: column;
@@ -91,7 +91,7 @@ const TIP_COUNT = 12;
     .tip-icon-wrap {
       width: 22px;
       height: 22px;
-      border-radius: 6px;
+      border-radius: calc(6px * var(--radius-scale));
       background: rgba(245, 158, 11, 0.15);
       display: flex;
       align-items: center;
@@ -116,7 +116,7 @@ const TIP_COUNT = 12;
       justify-content: center;
       width: 20px;
       height: 20px;
-      border-radius: 5px;
+      border-radius: calc(5px * var(--radius-scale));
       background: transparent;
       border: none;
       cursor: pointer;
@@ -156,7 +156,7 @@ const TIP_COUNT = 12;
       &.active {
         background: #f59e0b;
         width: 10px;
-        border-radius: 2px;
+        border-radius: calc(2px * var(--radius-scale));
       }
     }
   `],

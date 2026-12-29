@@ -196,7 +196,7 @@ export interface MsiScheduleDialogResult {
       max-height: 260px;
       overflow-y: auto;
       border: 1px solid var(--border-color, var(--surface-border));
-      border-radius: 8px;
+      border-radius: var(--border-radius-sm);
     }
 
     .installment-row {
@@ -248,7 +248,7 @@ export interface MsiScheduleDialogResult {
       width: 100%;
       background: rgba(244, 63, 94, 0.08);
       border: 1px solid rgba(244, 63, 94, 0.25);
-      border-radius: 8px;
+      border-radius: var(--border-radius-sm);
       padding: 0.75rem;
     }
 

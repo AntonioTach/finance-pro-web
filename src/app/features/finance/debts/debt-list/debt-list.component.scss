@@ -41,7 +41,7 @@
   gap: 1rem;
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 14px;
+  border-radius: calc(14px * var(--radius-scale));
   padding: 1rem 1.25rem;
 
   &.owe {
@@ -60,7 +60,7 @@
 .summary-icon {
   width: 44px;
   height: 44px;
-  border-radius: 10px;
+  border-radius: calc(10px * var(--radius-scale));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -98,7 +98,7 @@
 .debt-card {
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 14px;
+  border-radius: calc(14px * var(--radius-scale));
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
@@ -162,14 +162,14 @@
   width: 100%;
   height: 8px;
   background: var(--border-color);
-  border-radius: 99px;
+  border-radius: calc(99px * var(--radius-scale));
   overflow: hidden;
 }
 
 .progress-bar-fill {
   height: 100%;
   background: var(--gradient-primary, linear-gradient(90deg, #6366f1, #818cf8));
-  border-radius: 99px;
+  border-radius: calc(99px * var(--radius-scale));
   transition: width 400ms ease;
 }
 
@@ -241,8 +241,8 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.82rem;
-  background: var(--bg-hover, rgba(99,102,241,0.04));
-  border-radius: 6px;
+  background: var(--bg-hover, color-mix(in srgb, var(--primary-color) 4%, transparent));
+  border-radius: calc(6px * var(--radius-scale));
   padding: 0.3rem 0.5rem;
 }
 
@@ -257,9 +257,9 @@
 .payment-date { color: var(--text-secondary); flex-shrink: 0; }
 
 .payment-installment {
-  background: rgba(99,102,241,0.12);
+  background: color-mix(in srgb, var(--primary-color) 12%, transparent);
   color: var(--primary-light, #818cf8);
-  border-radius: 4px;
+  border-radius: var(--border-radius-xs);
   padding: 0.1rem 0.4rem;
   font-size: 0.75rem;
   font-weight: 600;
@@ -288,7 +288,7 @@
   cursor: pointer;
   color: var(--text-muted);
   padding: 0.15rem 0.25rem;
-  border-radius: 4px;
+  border-radius: var(--border-radius-xs);
   line-height: 1;
   transition: color 150ms ease, background 150ms ease;
   flex-shrink: 0;

@@ -63,7 +63,7 @@
   padding: 1.1rem;
   background: var(--surface-card, var(--bg-elevated));
   border: 1px solid var(--surface-border, var(--border-color));
-  border-radius: 12px;
+  border-radius: var(--border-radius);
 }
 
 .msi-card-header {

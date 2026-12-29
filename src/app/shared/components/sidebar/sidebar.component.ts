@@ -129,7 +129,7 @@ import {
       left: 0;
       right: 0;
       height: 200px;
-      background: radial-gradient(ellipse at top left, rgba(99,102,241,0.08) 0%, transparent 70%);
+      background: radial-gradient(ellipse at top left, color-mix(in srgb, var(--primary-color) 8%, transparent) 0%, transparent 70%);
       pointer-events: none;
     }
 
@@ -150,7 +150,7 @@ import {
       gap: 4px;
       margin-top: 0.9rem;
       padding: 4px;
-      border-radius: 10px;
+      border-radius: calc(10px * var(--radius-scale));
       background: var(--bg-hover);
       border: 1px solid var(--border-color);
     }
@@ -167,7 +167,7 @@ import {
       gap: 0.4rem;
       padding: 0.45rem 0.5rem;
       border: none;
-      border-radius: 7px;
+      border-radius: calc(7px * var(--radius-scale));
       background: transparent;
       color: var(--text-secondary);
       font: inherit;
@@ -207,13 +207,13 @@ import {
     .logo-mark {
       width: 36px;
       height: 36px;
-      border-radius: 10px;
+      border-radius: calc(10px * var(--radius-scale));
       background: var(--gradient-primary);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--primary-color) calc(35% * var(--glow-strength)), transparent);
     }
 
     .logo-mark {
@@ -244,7 +244,7 @@ import {
 
     .sidebar-nav::-webkit-scrollbar { width: 3px; }
     .sidebar-nav::-webkit-scrollbar-track { background: transparent; }
-    .sidebar-nav::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 99px; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: calc(99px * var(--radius-scale)); }
 
     .nav-section {
       display: flex;
@@ -260,7 +260,7 @@ import {
       padding: 0.625rem 0.75rem;
       color: var(--text-secondary);
       text-decoration: none;
-      border-radius: 10px;
+      border-radius: calc(10px * var(--radius-scale));
       transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
       cursor: pointer;
       border: none;
@@ -278,19 +278,19 @@ import {
     }
 
     .nav-item:hover .nav-icon-wrap {
-      background: rgba(99, 102, 241, 0.15);
+      background: color-mix(in srgb, var(--primary-color) 15%, transparent);
       color: var(--primary-light);
     }
 
     .nav-item.active {
-      background: rgba(99, 102, 241, 0.12);
+      background: color-mix(in srgb, var(--primary-color) 12%, transparent);
       color: var(--primary-light);
     }
 
     .nav-item.active .nav-icon-wrap {
       background: var(--gradient-primary);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--primary-color) calc(40% * var(--glow-strength)), transparent);
     }
 
     .nav-item.active .nav-active-indicator {
@@ -300,7 +300,7 @@ import {
     .nav-icon-wrap {
       width: 32px;
       height: 32px;
-      border-radius: 8px;
+      border-radius: var(--border-radius-sm);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -320,7 +320,7 @@ import {
       right: -4px;
       min-width: 16px;
       height: 16px;
-      border-radius: 999px;
+      border-radius: var(--border-radius-full);
       background: var(--danger-color, #ef4444);
       color: #fff;
       font-size: 0.6rem;
