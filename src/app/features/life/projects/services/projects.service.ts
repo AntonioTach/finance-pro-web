@@ -3,6 +3,8 @@ import { Observable } from 'rxjs';
 import { ApiService } from '@core/services/api.service';
 import {
   Area,
+  IdeaDoc,
+  IdeasOverview,
   Note,
   NoteInput,
   NoteType,
@@ -51,7 +53,7 @@ export class ProjectsService {
     });
   }
 
-  /** Every task of a project (board columns + ideas tab), ordered by status and position. */
+  /** Every task of a project (board columns), ordered by status and position. */
   listProjectTasks(projectId: string): Observable<Task[]> {
     return this.api.get<Task[]>('/life/tasks', { projectId });
   }
@@ -75,6 +77,20 @@ export class ProjectsService {
 
   deleteTask(id: string): Observable<void> {
     return this.api.delete<void>(`/life/tasks/${id}`);
+  }
+
+  // ── Ideas (Markdown documents) ──
+  ideasOverview(): Observable<IdeasOverview> {
+    return this.api.get<IdeasOverview>('/life/ideas');
+  }
+
+  /** `projectId` null = the general document. */
+  getIdeas(projectId: string | null): Observable<IdeaDoc> {
+    return this.api.get<IdeaDoc>(projectId ? `/life/ideas/projects/${projectId}` : '/life/ideas/general');
+  }
+
+  saveIdeas(projectId: string | null, body: string): Observable<IdeaDoc> {
+    return this.api.patch<IdeaDoc>(projectId ? `/life/ideas/projects/${projectId}` : '/life/ideas/general', { body });
   }
 
   // ── Notes ──

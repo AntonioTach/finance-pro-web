@@ -2,13 +2,13 @@
 
 export type Area = 'work' | 'school' | 'personal';
 export type TaskType = 'task' | 'bug' | 'documentation';
-export type TaskStatus = 'idea' | 'pending' | 'in_progress' | 'in_review' | 'done';
+export type TaskStatus = 'pending' | 'in_progress' | 'in_review' | 'done';
 export type TaskPriority = 'normal' | 'high';
 export type NoteType = 'note' | 'decision' | 'meeting';
 
 export const AREAS: Area[] = ['work', 'school', 'personal'];
 export const TASK_TYPES: TaskType[] = ['task', 'bug', 'documentation'];
-export const TASK_STATUSES: TaskStatus[] = ['idea', 'pending', 'in_progress', 'in_review', 'done'];
+export const TASK_STATUSES: TaskStatus[] = ['pending', 'in_progress', 'in_review', 'done'];
 export const NOTE_TYPES: NoteType[] = ['note', 'decision', 'meeting'];
 /** Fixed board columns of a project, in order. */
 export const BOARD_STATUSES: TaskStatus[] = ['pending', 'in_progress', 'in_review', 'done'];
@@ -101,7 +101,19 @@ export interface NoteInput {
   isPinned?: boolean;
 }
 
-export type TaskView = 'today' | 'pending' | 'ideas';
+export type TaskView = 'today' | 'pending';
+
+/** A free Markdown "ideas" document: the general one (projectId null) or a project's. */
+export interface IdeaDoc {
+  projectId: string | null;
+  body: string;
+  updatedAt: string | null;
+}
+
+export interface IdeasOverview {
+  general: IdeaDoc;
+  projects: (IdeaDoc & { project: { id: string; name: string; area: Area } })[];
+}
 
 /** Blocked is not a status: a task is blocked while it has a reason. */
 export function isBlocked(task: Pick<Task, 'blockedReason'>): boolean {

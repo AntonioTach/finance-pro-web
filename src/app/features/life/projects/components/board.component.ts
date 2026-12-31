@@ -18,7 +18,7 @@ import { TaskCardComponent } from './task-card.component';
 type Columns = Record<TaskStatus, Task[]>;
 
 function group(tasks: Task[]): Columns {
-  const cols = { idea: [], pending: [], in_progress: [], in_review: [], done: [] } as Columns;
+  const cols = { pending: [], in_progress: [], in_review: [], done: [] } as Columns;
   for (const t of [...tasks].sort((a, b) => a.position - b.position)) cols[t.status].push(t);
   return cols;
 }

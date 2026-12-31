@@ -1,12 +1,10 @@
-import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { Component, effect, inject, signal, untracked } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
-import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
 import { MessageService } from 'primeng/api';
-import { ProjectSummary, Task, TaskStatus } from '@life/models/project.model';
+import { ProjectSummary, Task } from '@life/models/project.model';
 import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import { DateFormatPipe } from '@shared/pipes/date-format.pipe';
 import { TranslationService } from '@core/services/translation.service';
@@ -14,18 +12,18 @@ import { ProjectsService } from '../services/projects.service';
 import { QuickTaskService } from '../services/quick-task.service';
 import { BoardComponent } from '../components/board.component';
 import { NotesPanelComponent } from '../components/notes-panel.component';
-import { TaskCardComponent } from '../components/task-card.component';
+import { IdeasEditorComponent } from '../components/ideas-editor.component';
 import { ProjectFormDialogComponent } from '../components/project-form-dialog.component';
 
 type Tab = 'board' | 'notes' | 'ideas';
 
-/** A project: Tablero (drag & drop) · Notas (own + its tasks') · Ideas. */
+/** A project: Tablero (drag & drop) · Notas (own + its tasks') · Ideas (Markdown document). */
 @Component({
   selector: 'app-project-detail-page',
   standalone: true,
   imports: [
-    RouterLink, FormsModule, ButtonModule, InputTextModule, TranslatePipe, DateFormatPipe,
-    BoardComponent, NotesPanelComponent, TaskCardComponent, ProjectFormDialogComponent,
+    RouterLink, ButtonModule, TranslatePipe, DateFormatPipe,
+    BoardComponent, NotesPanelComponent, IdeasEditorComponent, ProjectFormDialogComponent,
   ],
   template: `
     <div class="page">
@@ -68,7 +66,6 @@ type Tab = 'board' | 'notes' | 'ideas';
           @for (t of tabs; track t) {
             <button type="button" role="tab" [attr.aria-selected]="tab() === t" [class.active]="tab() === t" (click)="tab.set(t)">
               {{ 'projects.detail.' + t | translate }}
-              @if (t === 'ideas' && ideas().length) { <span class="badge">{{ ideas().length }}</span> }
             </button>
           }
         </div>
@@ -79,28 +76,13 @@ type Tab = 'board' | 'notes' | 'ideas';
               <p-button severity="contrast" size="small" icon="pi pi-plus" [label]="'projects.quick.button' | translate" (onClick)="quick.open({ projectId: p.id })" />
               <span class="muted hint">{{ 'projects.board.hint' | translate }}</span>
             </div>
-            <app-board [tasks]="boardTasks()" (changed)="reloadTasks()" />
+            <app-board [tasks]="tasks()" (changed)="reloadTasks()" />
           }
           @case ('notes') {
             <app-notes-panel [projectId]="p.id" />
           }
           @case ('ideas') {
-            <form class="idea-form" (ngSubmit)="addIdea()">
-              <input pInputText name="idea" [(ngModel)]="ideaTitle" [placeholder]="'projects.ideas.placeholder' | translate" />
-              <p-button type="submit" severity="contrast" [label]="'projects.ideas.add' | translate" [disabled]="!ideaTitle.trim()" />
-            </form>
-            @if (ideas().length === 0) {
-              <div class="state"><i class="pi pi-lightbulb"></i>{{ 'projects.view.ideas.empty' | translate }}</div>
-            } @else {
-              <div class="list">
-                @for (task of ideas(); track task.id) {
-                  <div class="row">
-                    <app-task-card class="grow" [task]="task" (statusChange)="setStatus(task, $event)" />
-                    <p-button [outlined]="true" severity="contrast" size="small" [label]="'projects.ideas.promote' | translate" (onClick)="setStatus(task, 'pending')" />
-                  </div>
-                }
-              </div>
-            }
+            <app-ideas-editor [projectId]="p.id" />
           }
         }
       }
@@ -124,14 +106,8 @@ type Tab = 'board' | 'notes' | 'ideas';
     }
     .tabs button:hover { color: var(--text-color); }
     .tabs button.active { color: var(--text-color); border-bottom-color: var(--text-color); }
-    .badge { font-size: 0.72rem; border: 1px solid currentColor; border-radius: var(--border-radius-full); padding: 0 0.4rem; }
     .tab-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-    .idea-form { display: flex; gap: 0.5rem; }
-    .idea-form input { flex: 1; min-width: 0; }
-    .row { display: flex; align-items: center; gap: 0.6rem; }
-    .grow { flex: 1; min-width: 0; }
     @media (max-width: 640px) {
-      .row { flex-direction: column; align-items: stretch; }
       .hint { display: none; }
     }
   `],
@@ -153,12 +129,8 @@ export class ProjectDetailPage {
   loading = signal(true);
   error = signal(false);
   notFound = signal(false);
-  tab = signal<Tab>('board');
+  tab = signal<Tab>(this.route.snapshot.queryParamMap.get('tab') === 'ideas' ? 'ideas' : 'board');
   showForm = signal(false);
-  ideaTitle = '';
-
-  boardTasks = computed(() => this.tasks().filter((t) => t.status !== 'idea'));
-  ideas = computed(() => this.tasks().filter((t) => t.status === 'idea'));
 
   constructor() {
     effect(() => {
@@ -203,29 +175,6 @@ export class ProjectDetailPage {
       next: () => {
         this.messages.add({ severity: 'success', summary: this.ts.t(p.isArchived ? 'projects.msg.unarchived' : 'projects.msg.archived') });
         this.load();
-      },
-      error: () => this.toastError(),
-    });
-  }
-
-  addIdea(): void {
-    const p = this.project()!;
-    const title = this.ideaTitle.trim();
-    if (!title) return;
-    this.service.createTask({ title, area: p.area, projectId: p.id, status: 'idea' }).subscribe({
-      next: () => {
-        this.ideaTitle = '';
-        this.reloadTasks();
-      },
-      error: () => this.toastError(),
-    });
-  }
-
-  setStatus(task: Task, status: TaskStatus): void {
-    this.service.updateTask(task.id, { status }).subscribe({
-      next: () => {
-        this.messages.add({ severity: 'success', summary: this.ts.t('projects.msg.statusChanged') });
-        this.reloadTasks();
       },
       error: () => this.toastError(),
     });
