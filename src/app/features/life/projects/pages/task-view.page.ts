@@ -13,10 +13,9 @@ import { QuickTaskService } from '../services/quick-task.service';
 import { TaskCardComponent } from '../components/task-card.component';
 
 /**
- * The three global lists (route data `view`):
- * - Hoy: planned/due on or before the local today (no ideas, no done)
+ * The global lists (route data `view`):
+ * - Hoy: planned/due on or before the local today (not done)
  * - Pendientes: pending / in progress / in review, filter by area and project
- * - Ideas: status idea, with "Pasar a pendiente"
  * Tasks of archived projects never show here (server rule).
  */
 @Component({
@@ -66,9 +65,6 @@ import { TaskCardComponent } from '../components/task-card.component';
           @for (task of tasks(); track task.id) {
             <div class="row">
               <app-task-card class="grow" [task]="task" [showProject]="true" (statusChange)="setStatus(task, $event)" />
-              @if (view() === 'ideas') {
-                <p-button [outlined]="true" severity="contrast" size="small" [label]="'projects.ideas.promote' | translate" (onClick)="setStatus(task, 'pending')" />
-              }
             </div>
           }
         </div>

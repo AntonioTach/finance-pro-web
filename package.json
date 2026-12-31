@@ -25,6 +25,8 @@
     "@primeuix/themes": "^2.0.2",
     "chart.js": "^4.4.0",
     "date-fns": "^3.0.0",
+    "dompurify": "^3.5.3",
+    "marked": "^18.4.5",
     "ng2-charts": "^6.0.0",
     "primeicons": "^7.0.0",
     "primeng": "^21.0.2",
