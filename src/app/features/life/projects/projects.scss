@@ -1,0 +1,160 @@
+/*
+ * Shared styles for the projects screens (Vida). Black & white by design: only the
+ * theme's neutral tokens (text / background / border) — no accent colors, so with the
+ * Monocromo theme it is pure black and white and every other theme stays neutral.
+ */
+
+.page {
+  padding: 1.5rem 2rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+
+  h1 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin: 0;
+  }
+
+  p {
+    color: var(--text-secondary);
+    margin: 0.25rem 0 0;
+    font-size: 0.88rem;
+  }
+}
+
+.panel {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  padding: 1.1rem;
+}
+
+.muted {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+/* Loading / empty / error states */
+.state {
+  text-align: center;
+  padding: 2.25rem 1rem;
+  color: var(--text-secondary);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--border-radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+
+  i { font-size: 1.4rem; }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.filters {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Neutral segmented chips (area / type filters) */
+.chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.chip {
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: var(--border-radius-full);
+  padding: 0.3rem 0.75rem;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+
+  &:hover { color: var(--text-color); border-color: var(--text-secondary); }
+
+  &.active {
+    background: var(--text-color);
+    color: var(--bg-color);
+    border-color: var(--text-color);
+  }
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-full);
+  padding: 0.1rem 0.55rem;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+}
+
+.native-select,
+.native-textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  background: var(--bg-input, var(--bg-color));
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: 0.55rem 0.65rem;
+
+  &:focus { outline: 2px solid var(--text-color); outline-offset: 1px; }
+}
+
+.native-textarea {
+  min-height: 7rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.back-link {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  &:hover { color: var(--text-color); }
+}
+
+@media (max-width: 640px) {
+  .page { padding: 1rem; }
+}
