@@ -9,6 +9,7 @@ export const PROJECT_ROUTES: Routes = [
       { path: '', pathMatch: 'full', redirectTo: 'today' },
       { path: 'today', data: { view: 'today' }, loadComponent: () => import('./pages/task-view.page').then((m) => m.TaskViewPage) },
       { path: 'pending', data: { view: 'pending' }, loadComponent: () => import('./pages/task-view.page').then((m) => m.TaskViewPage) },
+      { path: 'board', loadComponent: () => import('./pages/board.page').then((m) => m.BoardPage) },
       { path: 'ideas', loadComponent: () => import('./pages/ideas.page').then((m) => m.IdeasPage) },
       { path: 'list', loadComponent: () => import('./pages/projects-list.page').then((m) => m.ProjectsListPage) },
       { path: 'list/:id', loadComponent: () => import('./pages/project-detail.page').then((m) => m.ProjectDetailPage) },

@@ -7,7 +7,7 @@ import { TranslatePipe } from '@shared/pipes/translate.pipe';
 import { QuickTaskDialogComponent } from './components/quick-task-dialog.component';
 import { QuickTaskService } from './services/quick-task.service';
 
-/** Projects section frame: Hoy · Pendientes · Proyectos · Ideas + the section-wide "+ Tarea". */
+/** Projects section frame: Hoy · Pendientes · Tablero · Proyectos · Ideas + the section-wide "+ Tarea". */
 @Component({
   selector: 'app-projects-shell',
   standalone: true,
@@ -68,6 +68,7 @@ export class ProjectsShellComponent {
   readonly tabs = [
     { route: '/life/projects/today', label: 'projects.tab.today', exact: true },
     { route: '/life/projects/pending', label: 'projects.tab.pending', exact: true },
+    { route: '/life/projects/board', label: 'projects.tab.board', exact: true },
     { route: '/life/projects/list', label: 'projects.tab.projects', exact: false },
     { route: '/life/projects/ideas', label: 'projects.tab.ideas', exact: true },
   ];

@@ -17,9 +17,19 @@ import { TaskCardComponent } from './task-card.component';
 
 type Columns = Record<TaskStatus, Task[]>;
 
-function group(tasks: Task[]): Columns {
+/** General board order (tasks of many projects): high priority, then nearest due date, then oldest. */
+function globalOrder(a: Task, b: Task): number {
+  if (a.priority !== b.priority) return a.priority === 'high' ? -1 : 1;
+  const da = a.dueDate ?? '9999-12-31';
+  const db = b.dueDate ?? '9999-12-31';
+  if (da !== db) return da < db ? -1 : 1;
+  return a.createdAt < b.createdAt ? -1 : 1;
+}
+
+function group(tasks: Task[], general: boolean): Columns {
   const cols = { pending: [], in_progress: [], in_review: [], done: [] } as Columns;
-  for (const t of [...tasks].sort((a, b) => a.position - b.position)) cols[t.status].push(t);
+  const sorted = [...tasks].sort(general ? globalOrder : (a, b) => a.position - b.position);
+  for (const t of sorted) cols[t.status].push(t);
   return cols;
 }
 
@@ -32,6 +42,10 @@ function copy(cols: Columns): Columns {
  * Drag between columns changes the status, inside a column reorders; status + index go
  * in ONE request. The move is optimistic: on error the board snaps back and a toast shows.
  * On touch devices a long press starts the drag so normal scrolling isn't hijacked.
+ *
+ * `general` = the all-tasks board: cards of many projects, so `position` (per project)
+ * has no meaning there — dragging only changes the status (the task goes to the end of
+ * its own project's column) and each column is sorted by priority / due date.
  */
 @Component({
   selector: 'app-board',
@@ -50,11 +64,12 @@ function copy(cols: Columns): Columns {
             cdkDropList
             [id]="'col-' + status"
             [cdkDropListData]="columns()[status]"
+            [cdkDropListSortingDisabled]="general()"
             (cdkDropListDropped)="drop($event, status)"
           >
             @for (task of columns()[status]; track task.id) {
               <div class="drag" cdkDrag [cdkDragData]="task" [cdkDragStartDelay]="{ touch: 350, mouse: 0 }">
-                <app-task-card [task]="task" (statusChange)="changeStatus(task, $event)" />
+                <app-task-card [task]="task" [showProject]="general()" (statusChange)="changeStatus(task, $event)" />
                 <div class="placeholder" *cdkDragPlaceholder></div>
               </div>
             } @empty {
@@ -125,16 +140,21 @@ export class BoardComponent {
   private ts = inject(TranslationService);
 
   tasks = input.required<Task[]>();
+  general = input(false);
   /** Emitted after a successful save so the parent can refresh counts / the ideas tab. */
   changed = output<void>();
 
   readonly statuses = BOARD_STATUSES;
-  columns = linkedSignal(() => group(this.tasks()));
+  columns = linkedSignal(() => group(this.tasks(), this.general()));
 
   drop(event: CdkDragDrop<Task[]>, toStatus: TaskStatus): void {
     const task = event.item.data as Task;
     const sameColumn = event.previousContainer === event.container;
-    if (sameColumn && event.previousIndex === event.currentIndex) return;
+    if (sameColumn && (this.general() || event.previousIndex === event.currentIndex)) return;
+    if (this.general()) {
+      this.changeStatus(task, toStatus);
+      return;
+    }
 
     const snapshot = this.columns();
     const next = copy(snapshot);
@@ -159,6 +179,7 @@ export class BoardComponent {
     const next = copy(snapshot);
     next[task.status] = next[task.status].filter((t) => t.id !== task.id);
     next[status] = [...next[status], { ...task, status }];
+    if (this.general()) next[status].sort(globalOrder);
     this.columns.set(next);
 
     this.service.updateTask(task.id, { status }).subscribe({

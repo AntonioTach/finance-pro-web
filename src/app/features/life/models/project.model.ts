@@ -101,7 +101,7 @@ export interface NoteInput {
   isPinned?: boolean;
 }
 
-export type TaskView = 'today' | 'pending';
+export type TaskView = 'today' | 'pending' | 'board';
 
 /** A free Markdown "ideas" document: the general one (projectId null) or a project's. */
 export interface IdeaDoc {
